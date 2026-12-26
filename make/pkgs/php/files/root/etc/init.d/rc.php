@@ -25,6 +25,8 @@ case $1 in
 			mv /tmp/flash/php.ini /tmp/flash/php/
 		fi
 
+		mkdir -p /tmp/flash/php/php.d/
+
 		[ -n "$PHP_BIN" ] && \
 		modreg status $DAEMON $DAEMON_LONG_NAME info
 		modreg file $DAEMON config 'php.ini' 0 "php_config"

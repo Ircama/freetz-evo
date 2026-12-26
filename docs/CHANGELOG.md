@@ -158,11 +158,12 @@ Latest changes
     * Python3 3.15.3
     * rpcbind 1.3.1
     * rsync 3.4.1/3.5.2
-    * Screen 4.9.1/5.0.3
+    * Screen 4.9.1/5.0.4
     * ser2net 3.5.4/4.6.8
     * Siproxd 0.8.4
     * sispmctl 4.12
     * strace 4.9/5.0/7.4
+    * Stunnel 5.83
     * SQLite 3.40.1/3.55.0
     * Subversion 1.9.12/1.15.0
     * tcpdump 4.99.7

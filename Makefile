@@ -72,6 +72,7 @@ CONFIG_IN=config/Config.in
 CONFIG_IN_CACHE=config/.cache.in
 CONFIG_IN_CUSTOM=config/custom.in
 CONFIG=tools/kconfig
+KCONFIG_TARGETS:=config menuconfig menuconfig-single nconfig nconfig-single gconfig xconfig oldconfig olddefconfig allnoconfig allyesconfig randconfig listnewconfig config-compress
 
 SHELL:=bash
 IMAGE:=
@@ -214,7 +215,7 @@ endif
 
 # Simple checking of build prerequisites
 # kconfig checks them in its .mk-file to be able to disable items always
-ifneq ($(findstring menuconfig,$(MAKECMDGOALS)),menuconfig)
+ifneq ($(filter-out $(KCONFIG_TARGETS),$(or $(MAKECMDGOALS),all)),)
 ifneq ($(NO_PREREQ_CHECK),y)
 ifneq (OK,$(shell $(CHECK_PREREQ_TOOL) check >&2 && echo OK))
 $(error Some prerequisites are missing! Install the missing packages with 'tools/prerequisites install' or check https://ircama.github.io/freetz-evo/prerequisites/ for hints. See '.prerequisites' for why)
@@ -279,9 +280,11 @@ world: check-dot-config-uptodateness clear-echo-temporary $(DL_DIR) $(BUILD_DIR)
 
 ALL_PACKAGES_AND_LIBRARIES:=
 NON_LOCALSOURCE_DOWNLOADABLE:=
-KCONFIG_TARGETS:=config menuconfig menuconfig-single nconfig nconfig-single gconfig xconfig oldconfig olddefconfig allnoconfig allyesconfig randconfig listnewconfig config-compress
 
-ifneq ($(findstring menuconfig,$(MAKECMDGOALS)),menuconfig)
+ifneq ($(filter-out $(KCONFIG_TARGETS),$(or $(MAKECMDGOALS),all)),)
+# check busybox choices
+DLCHG:=$(shell sed -n 's/^FREETZ_BUSYBOX__CHOICE_ERROR__\(.*\)=y$$/\1/p' $(TOPDIR)/.config 2>/dev/null)
+$(if $(DLCHG),$(error BusyBox choice error: mandatory value(s) not selected: $(DLCHG). Please run "make menuconfig" and fix it))
 # check linux for WSL
 ifeq ($(shell uname -r | grep -q -i 'Microsoft' && echo y),y)
 ifeq ($(FREETZ_TOOLCHAIN_CCACHE),y)
@@ -360,8 +363,8 @@ QUIETCMAKE:=-DCMAKE_MESSAGE_LOG_LEVEL=error
 
 ifeq ($(strip $(FREETZ_VERBOSITY_LEVEL)),0)
 .SILENT:
-# Don't be silent when a menuconfig target is called
-ifneq ($(findstring menuconfig,$(MAKECMDGOALS)),menuconfig)
+# Don't be silent when configuration targets are called
+ifneq ($(filter-out $(KCONFIG_TARGETS),$(or $(MAKECMDGOALS),all)),)
 #SILENT:= >>build.log 2>&1
 SILENT:= > >({ printf "\n\033[1;48;5;90m===== [%s] " "`date +%H:%M`"; if [ -s "$(SOURCE_DIR_ROOT)/.echo_item_new" ]; then tr -d '\n' < "$(SOURCE_DIR_ROOT)/.echo_item_new"; elif [ -s "$(SOURCE_DIR_ROOT)/.echo_item_old" ]; then tr -d '\n' < "$(SOURCE_DIR_ROOT)/.echo_item_old"; else printf "make"; fi; printf " =====\033[0m\n"; cat; } >> .build.log) 2>&1
 #SILENT:= > /dev/null 2>&1

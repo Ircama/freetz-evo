@@ -736,5 +736,6 @@ config FREETZ_BUSYBOX__ADDITIONAL
 comment ""
 
 source "make/busybox/Config.in.symbools"
+source "make/busybox/Config.in.choices"
 source "make/busybox/Config.in.busybox"
 

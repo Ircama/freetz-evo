@@ -11,6 +11,9 @@ $(PKG)_HASH:=0f10e14e6ba8727db99623ec63f71db63f7057bb64553b6da5b6332673cb95dd
 endif
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.xz
 $(PKG)_SITE:=https://www.php.net/distributions,https://de.php.net/distributions,https://de2.php.net/distributions
+### WEBSITE:=https://www.php.net/
+### MANPAGE:=https://www.php.net/manual/en/
+### CHANGES:=https://www.php.net/ChangeLog-8.php
 ### CVSREPO:=https://github.com/php/php-src
 
 $(PKG)_REBUILD_SUBOPTS+=FREETZ_PACKAGE_PHP_VERSION_8_4 FREETZ_PACKAGE_PHP_VERSION_8_5 FREETZ_PACKAGE_PHP_VERSION_8_6

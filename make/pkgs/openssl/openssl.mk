@@ -20,7 +20,7 @@ $(PKG)_CATEGORY_LIBS:=Crypto & SSL##OpenSSL
 
 $(PKG)_STARTLEVEL=30
 
-$(PKG)_EXCLUDED+=$(if $(FREETZ_PACKAGE_OPENSSL_REMOVE_WEBIF),etc/default.openssl etc/init.d/rc.openssl etc/ssl/openssl.cnf)
+$(PKG)_EXCLUDED+=$(if $(FREETZ_PACKAGE_OPENSSL_REMOVE_WEBIF),etc/default.openssl etc/init.d/rc.openssl)
 
 $(PKG)_CONDITIONAL_PATCHES+=$(call GET_MAJOR_VERSION,$($(PKG)_VERSION))
 
