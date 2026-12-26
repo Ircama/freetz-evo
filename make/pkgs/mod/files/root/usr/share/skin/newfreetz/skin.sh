@@ -128,7 +128,7 @@ skin_login_form() {
 </tr>
 <tr>
   <td>$(lang de:"Passwort" en:"Password"):</td>
-  <td><input type="password" id="inp_pw" maxlength="45" style="border:1px solid #ccc;padding:3px 6px" onkeydown="if(event.key==='Enter')document.getElementById('id_go').click()"></td>
+  <td><input type="password" id="inp_pw" style="border:1px solid #ccc;padding:3px 6px" onkeydown="if(event.key==='Enter')document.getElementById('id_go').click()"></td>
 </tr>
 $errmsg
 <tr>

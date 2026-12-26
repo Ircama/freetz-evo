@@ -3883,5 +3883,103 @@
     "timestamp": "2026-11-22T23:58:30Z",
     "service": "deepl",
     "github_user": "Ircama"
+  },
+  "deepl:eMMC slots": {
+    "original": "eMMC slots",
+    "translation": "slot eMMC",
+    "timestamp": "2026-12-26T17:25:59Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:SOC": {
+    "original": "SOC",
+    "translation": "SOC",
+    "timestamp": "2026-12-26T17:25:59Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:SOC id": {
+    "original": "SOC id",
+    "translation": "SOC id",
+    "timestamp": "2026-12-26T17:26:00Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:SOC revision": {
+    "original": "SOC revision",
+    "translation": "revisione SOC",
+    "timestamp": "2026-12-26T17:26:00Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:CPU family": {
+    "original": "CPU family",
+    "translation": "famiglia di CPU",
+    "timestamp": "2026-12-26T17:26:00Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:CPU model": {
+    "original": "CPU model",
+    "translation": "modello della CPU",
+    "timestamp": "2026-12-26T17:26:01Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:CPU cores": {
+    "original": "CPU cores",
+    "translation": "CPU cores",
+    "timestamp": "2026-12-26T17:26:01Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:Login method": {
+    "original": "Login method",
+    "translation": "Metodo di accesso",
+    "timestamp": "2026-12-26T17:26:02Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:Old login: HTTP Basic Auth": {
+    "original": "Old login: HTTP Basic Auth",
+    "translation": "Vecchio login: Autenticazione HTTP Basic",
+    "timestamp": "2026-12-26T17:26:03Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:New login: form-based with session cookie and timeout": {
+    "original": "New login: form-based with session cookie and timeout",
+    "translation": "Nuovo accesso: basato su modulo con cookie di sessione e timeout",
+    "timestamp": "2026-12-26T17:26:04Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:Login via HTTPS only (no HTTP)": {
+    "original": "Login via HTTPS only (no HTTP)",
+    "translation": "Accesso solo tramite HTTPS (non HTTP)",
+    "timestamp": "2026-12-26T17:26:04Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:Lock session to login IP": {
+    "original": "Lock session to login IP",
+    "translation": "Blocca sessione all’IP di accesso",
+    "timestamp": "2026-12-26T17:26:05Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:IP of trusted proxy": {
+    "original": "IP of trusted proxy",
+    "translation": "IP del proxy fidato",
+    "timestamp": "2026-12-26T17:26:05Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:Login requires HTTPS!": {
+    "original": "Login requires HTTPS!",
+    "translation": "Il login richiede HTTPS!",
+    "timestamp": "2026-12-26T17:26:07Z",
+    "service": "deepl",
+    "github_user": "Ircama"
   }
 }

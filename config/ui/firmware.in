@@ -259,7 +259,7 @@ choice
 	config FREETZ_TYPE_5630_NIX
 		depends on FREETZ_SERIES_6
 		select FREETZ_AVM_SOURCE_FOR_SYSTEM_TYPE_AIROHA02
-		bool "5630 - UNTESTED"
+		bool "5630"
 
 	config FREETZ_TYPE_5630_XGS
 		depends on FREETZ_SERIES_6
@@ -269,7 +269,7 @@ choice
 	config FREETZ_TYPE_5690_NIX
 		depends on FREETZ_SERIES_6
 		select FREETZ_AVM_SOURCE_FOR_SYSTEM_TYPE_MIAMI
-		bool "5690 - UNTESTED"
+		bool "5690"
 
 	config FREETZ_TYPE_5690_PRO
 		depends on FREETZ_SERIES_6
@@ -956,21 +956,10 @@ choice
 		select FREETZ_AVM_VERSION_07_2X
 		depends on FREETZ_AVM_HAS_FIRMWARE_07_2X
 
-
 	config FREETZ_TYPE_FIRMWARE_07_5X
 		bool "FRITZ!OS 07.50+"
 		select FREETZ_AVM_VERSION_07_5X
 		depends on FREETZ_AVM_HAS_FIRMWARE_07_5X
-
-
-	config FREETZ_TYPE_FIRMWARE_07_5X_PLUS
-		bool "FRITZ!OS 07.50+ Plus"
-		select FREETZ_AVM_VERSION_07_5X
-		depends on FREETZ_AVM_HAS_FIRMWARE_07_5X_PLUS && FREETZ_SHOW_EXPERT
-		help
-			Enable this to use an AVM Plus firmware as base for modding.
-			These contains fixes for buggy "stable" releases.
-
 
 	config FREETZ_TYPE_FIRMWARE_08_0X
 		bool "FRITZ!OS 08.00+"
@@ -1000,12 +989,12 @@ choice
 			For more details see <http://www.avm.de/Labor/>.
 
 	config FREETZ_TYPE_FIRMWARE_08_5X
-		bool "FRITZ!OS 08.50+ - EXPERIMENTAL"
+		bool "FRITZ!OS 08.50+"
 		select FREETZ_AVM_VERSION_08_5X
 		depends on FREETZ_AVM_HAS_FIRMWARE_08_5X
 
 	config FREETZ_TYPE_FIRMWARE_08_5X_PLUS
-		bool "FRITZ!OS 08.50+ Plus - EXPERIMENTAL"
+		bool "FRITZ!OS 08.50+ Plus"
 		select FREETZ_AVM_VERSION_08_5X
 		depends on FREETZ_AVM_HAS_FIRMWARE_08_5X_PLUS && FREETZ_SHOW_EXPERT
 		help
@@ -1095,7 +1084,6 @@ config FREETZ_TYPE_FIRMWARE_PLUS
 	bool
 	default y
 	depends on \
-		FREETZ_TYPE_FIRMWARE_07_5X_PLUS || \
 		FREETZ_TYPE_FIRMWARE_08_5X_PLUS
 
 ###
@@ -1143,9 +1131,7 @@ config FREETZ_TYPE_FIRMWARE_UNTESTED
 		FREETZ_TYPE_1610 || \
 		FREETZ_TYPE_3000_W6 || \
 		FREETZ_TYPE_4630 || \
-		FREETZ_TYPE_5630_NIX || \
 		FREETZ_TYPE_5630_XGS || \
-		FREETZ_TYPE_5690_NIX || \
 		FREETZ_TYPE_5690_XGS || \
 		FREETZ_TYPE_6320_V1 || \
 		FREETZ_TYPE_6670 || \
@@ -1518,11 +1504,6 @@ endchoice # prompt "Annex" #
 ###
 ### Device aliases
 ###
-
-config FREETZ_TYPE_1260
-	bool
-	depends on FREETZ_TYPE_1260_V1 || FREETZ_TYPE_1260_V2
-	default y
 
 config FREETZ_TYPE_3270
 	bool

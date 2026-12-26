@@ -86,6 +86,43 @@ if (!function_exists('webcfg_authenticated_user')) {
     }
 }
 
+if (!function_exists('webcfg_client_ip')) {
+    // Same semantics as login_set_ip() in /usr/lib/mod/cgi/login.sh.
+    function webcfg_client_ip($cfg) {
+        $remote = isset($_SERVER['REMOTE_ADDR']) ? (string)$_SERVER['REMOTE_ADDR'] : '';
+        $trusted = webcfg_cfg_get($cfg, 'MOD_HTTPD_TRUSTED', '');
+        $forwarded = isset($_SERVER['HTTP_X_FORWARDED_FOR']) ? (string)$_SERVER['HTTP_X_FORWARDED_FOR'] : '';
+        if ($trusted === '' || $forwarded === '') {
+            return $remote;
+        }
+        return webcfg_normalize_ip($remote) === $trusted ? $forwarded : $remote;
+    }
+}
+
+if (!function_exists('webcfg_normalize_ip')) {
+    // "[::ffff:192.0.2.1]" and "192.0.2.1" are the same peer.
+    function webcfg_normalize_ip($ip) {
+        $ip = trim((string)$ip);
+        $ip = preg_replace('/\A\[(.*)\]\z/', '$1', $ip);
+        return preg_replace('/\A::ffff:(?=[0-9.]+\z)/i', '', $ip);
+    }
+}
+
+if (!function_exists('webcfg_session_ip_matches')) {
+    // Sessions are bound to the login IP unless MOD_HTTPD_LOCKING=no.
+    function webcfg_session_ip_matches($cfg, $idfile) {
+        if (webcfg_cfg_get($cfg, 'MOD_HTTPD_LOCKING', 'yes') === 'no') {
+            return true;
+        }
+        $data = @file_get_contents($idfile);
+        if (!is_string($data) || !preg_match('/^HOST=(.*)$/m', $data, $m)) {
+            return false;
+        }
+        $ip = webcfg_normalize_ip(webcfg_client_ip($cfg));
+        return $ip !== '' && $ip === webcfg_normalize_ip($m[1]);
+    }
+}
+
 if (!function_exists('webcfg_validate_sid_session')) {
     function webcfg_validate_sid_session($cfg) {
         $sid = isset($_COOKIE['SID']) ? trim((string)$_COOKIE['SID']) : '';
@@ -110,6 +147,10 @@ if (!function_exists('webcfg_validate_sid_session')) {
         $lastacc = time() - $mtime;
         if ($timeout > 0 && $lastacc > $timeout) {
             @unlink($idfile);
+            return false;
+        }
+
+        if (!webcfg_session_ip_matches($cfg, $idfile)) {
             return false;
         }
 

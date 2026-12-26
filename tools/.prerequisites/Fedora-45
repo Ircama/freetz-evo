@@ -1,3 +1,4 @@
+ImageMagick
 bc
 binutils
 bison
@@ -17,7 +18,6 @@ glib2-devel
 glibc-devel
 glibc-devel.i686
 gnutls-devel
-ImageMagick
 inkscape
 javapackages-tools
 kmod
@@ -37,8 +37,8 @@ make
 ncurses
 ncurses-devel
 ncurses-term
-netcat
 net-tools
+netcat
 openssl
 openssl3-devel
 openssl3-devel-engine

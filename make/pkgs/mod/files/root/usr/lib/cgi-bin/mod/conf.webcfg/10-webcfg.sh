@@ -23,7 +23,9 @@ fi
 sec_end
 sec_begin "$(lang de:"Authentifizierung" en:"Authentification")"
 
-cgi_print_checkbox "httpd_newlogin" "$MOD_HTTPD_NEWLOGIN" "$(lang de:"Neue Loginversion mit Session-ID" en:"Form-based login with session cookie (replaces browser Basic Auth dialog)")"
+cgi_print_radiogroup_multiline "httpd_newlogin" "$MOD_HTTPD_NEWLOGIN" "$(lang de:"Anmeldeverfahren" en:"Login method"):" "" \
+	"no::$(lang de:"Alter Login: HTTP Basic Auth" en:"Old login: HTTP Basic Auth")" \
+	"yes::$(lang de:"Neuer Login: Webbasiert mit Sessions und Timeout" en:"New login: form-based with session cookie and timeout")"
 echo "<p>"
 cgi_print_textline "httpd_sessiontimeout" "$MOD_HTTPD_SESSIONTIMEOUT" 7 "$(lang de:"Inaktivitäts-Timeout der Sitzung:" en:"Session inactivity timeout:") " " $(lang de:"Sekunden (danach wird erneut nach dem Passwort gefragt)" en:"seconds (after this idle period the login prompt reappears)")"
 cat << EOF
@@ -42,41 +44,6 @@ if [ -n "${MOD_HTTPD_CUSTOM_LOGIN+x}" ]; then
 cgi_print_checkbox "httpd_custom_login" "$MOD_HTTPD_CUSTOM_LOGIN" \
 	"$(lang de:"Skin-angepasste Login-Seite (Passwort-Eingabe im Stil des aktiven Themes statt Browser-Dialog; erfordert Session-ID)" \
 	       en:"Themed login page styled to match the active skin (password prompt in the web UI instead of browser dialog; requires form-based login)")"
-
-cat << EOF
-<script>
-var elNewlogin  = document.getElementById('httpd_newlogin_yes');
-var elCustom    = document.getElementById('httpd_custom_login_yes');
-var elTimeout   = document.getElementById('httpd_sessiontimeout');
-var elNoCookie  = document.getElementById('httpd_no_cookie_yes');
-$([ "$MOD_HTTPD_NEWLOGIN" = yes ] || echo "elTimeout.disabled = true; elCustom.disabled = true; elNoCookie.disabled = true;")
-elCustom.onchange = function() {
-  if (this.checked) { elNewlogin.checked = true; elTimeout.disabled = false; elCustom.disabled = false; elNoCookie.disabled = false; }
-};
-elNewlogin.onchange = function() {
-  elTimeout.disabled = !this.checked;
-  elCustom.disabled  = !this.checked;
-  elNoCookie.disabled = !this.checked;
-  if (!this.checked) { elCustom.checked = false; elNoCookie.checked = false; }
-};
-</script>
-EOF
-else
-
-cat << EOF
-<script>
-var elNewlogin = document.getElementById('httpd_newlogin_yes');
-var elTimeout  = document.getElementById('httpd_sessiontimeout');
-var elNoCookie = document.getElementById('httpd_no_cookie_yes');
-$([ "$MOD_HTTPD_NEWLOGIN" = yes ] || echo "elTimeout.disabled = true; elNoCookie.disabled = true;")
-elNewlogin.onchange = function() {
-  elTimeout.disabled = !this.checked;
-  elNoCookie.disabled = !this.checked;
-  if (!this.checked) elNoCookie.checked = false;
-};
-</script>
-EOF
-
 fi
 
 echo "<p>"
@@ -89,6 +56,55 @@ cat << EOF
   en:"Without this option the session cookie is stored in the browser with a lifespan matching the session inactivity timeout configured above, surviving browser restarts. With this option enabled the cookie is discarded when the browser closes and a fresh login is required for each new browser session.")</p>
 EOF
 echo "</p>"
+
+if [ -n "${MOD_HTTPD_CUSTOM_LOGIN+x}" ]; then
+cat << EOF
+<script>
+var elNewlogin  = document.getElementById('httpd_newlogin_yes');
+var elOldlogin  = document.getElementById('httpd_newlogin_no');
+var elCustom    = document.getElementById('httpd_custom_login_yes');
+var elTimeout   = document.getElementById('httpd_sessiontimeout');
+var elNoCookie  = document.getElementById('httpd_no_cookie_yes');
+$([ "$MOD_HTTPD_NEWLOGIN" = yes ] || echo "elTimeout.disabled = true; elCustom.disabled = true; elNoCookie.disabled = true;")
+elCustom.onchange = function() {
+  if (this.checked) { elNewlogin.checked = true; elTimeout.disabled = false; elCustom.disabled = false; elNoCookie.disabled = false; }
+};
+elNewlogin.onchange = elOldlogin.onchange = function() {
+  var on = elNewlogin.checked;
+  elTimeout.disabled = !on;
+  elCustom.disabled  = !on;
+  elNoCookie.disabled = !on;
+  if (!on) { elCustom.checked = false; elNoCookie.checked = false; }
+};
+</script>
+EOF
+else
+
+cat << EOF
+<script>
+var elNewlogin = document.getElementById('httpd_newlogin_yes');
+var elOldlogin = document.getElementById('httpd_newlogin_no');
+var elTimeout  = document.getElementById('httpd_sessiontimeout');
+var elNoCookie = document.getElementById('httpd_no_cookie_yes');
+$([ "$MOD_HTTPD_NEWLOGIN" = yes ] || echo "elTimeout.disabled = true; elNoCookie.disabled = true;")
+elNewlogin.onchange = elOldlogin.onchange = function() {
+  var on = elNewlogin.checked;
+  elTimeout.disabled = !on;
+  elNoCookie.disabled = !on;
+  if (!on) elNoCookie.checked = false;
+};
+</script>
+EOF
+
+fi
+
+# Only shown with the form-based login: a rendered but unused checkbox would
+# silently save its hidden "no" and drop the secure defaults.
+if [ "$MOD_HTTPD_NEWLOGIN" = yes ]; then
+cgi_print_checkbox_p "httpd_secure" "$MOD_HTTPD_SECURE" "$(lang de:"Anmeldung nur &uuml;ber HTTPS (kein HTTP)" en:"Login via HTTPS only (no HTTP)")"
+cgi_print_checkbox_p "httpd_locking" "$MOD_HTTPD_LOCKING" "$(lang de:"Session an Anmelde-IP binden" en:"Lock session to login IP")"
+cgi_print_textline_p "httpd_trusted" "$MOD_HTTPD_TRUSTED" 26/45 "$(lang de:"IP von vertrauensw&uuml;rdigem Proxy" en:"IP of trusted proxy") (X-Forwarded-For):"
+fi
 
 sec_end
 sec_begin "$(lang de:"Erweiterte Einstellungen" en:"Advanced settings")"
@@ -150,7 +166,7 @@ echo '</p>'
 
 cgi_print_textline_p "cgi_width" "$MOD_CGI_WIDTH" 4 "$(lang de:"Breite des Hauptinhalts" en:"Width of the main content area"):"
 cgi_print_checkbox_p "show_memory_usage" "$MOD_SHOW_MEMORY_USAGE" "$(lang de:"Zeige Speicherverbrauch" en:"Show memory usage")"
-[ ! -x /usr/bin/bootmanager ] && [ "$FREETZ_AVM_PROP_INNER_FILESYSTEM_TYPE_CPIO" != "y" ] && [ -e /usr/mww/cgi-bin/system_lfs.cgi ] && \
+[ ! -x /usr/bin/bootmanager ] && [ "$FREETZ_AVM_PROP_INNER_FILESYSTEM_TYPE_CPIO" != "y" ] && [ -e /usr/mww/cgi-bin/system/system_lfs.sh ] && \
   cgi_print_checkbox_p "update_lfs" "$MOD_UPDATE_LFS" "$(lang de:"Ermittle inaktive Firmwareversion beim Booten" en:"Identify inactive firmware version at boot")"
 
 sec_end

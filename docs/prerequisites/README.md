@@ -22,7 +22,7 @@ You can install the required packages (prerequisites) in the following ways:
   - AArch64/ARM64 (host cross-compilation bitness issues)
   - Gentoo
   - NixOS
-  - Ubuntu 25.10+26.04 (uutils-coreutils clone)
+  - Ubuntu ab 25.10 (uutils-coreutils clone)
   - WSL/WSL2
 
 ### All other distributions
@@ -60,13 +60,14 @@ sudo dnf -y update && sudo systemctl daemon-reload
   - Fedora 45 64-Bit:
 ```
 sudo dnf -y install \
-  bc binutils bison bzip2 ccache cmake curl ecj elfutils-libelf-devel flex gawk gcc gcc-c++ \
-  gettext git glib2-devel glibc-devel glibc-devel.i686 gnutls-devel ImageMagick inkscape \
-  javapackages-tools kmod libacl-devel libatomic libatomic.i686 libattr-devel libcap-devel libgcc \
-  libglade2-devel libstdc++-devel libtool libuuid-devel libxml2-devel libzstd-devel make ncurses \
-  ncurses-devel ncurses-term netcat net-tools openssl openssl3-devel openssl3-devel-engine patch \
-  patchutils perl perl-String-CRC32 pkgconfig pv qt5-qtbase-devel readline-devel rpcgen rsync \
-  sharutils sqlite sqlite-devel subversion texinfo unar util-linux wget which xz zlib-ng-devel
+  ImageMagick bc binutils bison bzip2 ccache cmake curl ecj elfutils-libelf-devel flex gawk \
+  gcc gcc-c++ gettext git glib2-devel glibc-devel glibc-devel.i686 gnutls-devel golang \
+  inkscape javapackages-tools kmod libacl-devel libatomic libatomic.i686 libattr-devel \
+  libcap-devel libgcc libglade2-devel libstdc++-devel libtool libuuid-devel libxml2-devel \
+  libzstd-devel make ncurses ncurses-devel ncurses-term net-tools netcat openssl openssl3-devel \
+  openssl3-devel-engine patch patchutils perl perl-String-CRC32 pkgconfig pv python3 qt5-qtbase-devel \
+  readline-devel rpcgen rsync sharutils sqlite sqlite-devel subversion texinfo unar util-linux wget which xz \
+  zlib-ng-devel
 ```
 
   - Fedora 42/43/44 64-Bit:
@@ -256,7 +257,7 @@ Workaround: remove uutils-coreutils and install GNU coreutils with
 sudo apt-get remove --allow-remove-essential coreutils-from-uutils
 ```
 
-  - Ubuntu 26 64-bit:
+  - Ubuntu 26/27 64-bit:
 ```
 sudo apt-get -y install \
   autopoint bc binutils bison bsdmainutils bzip2 ccache cmake curl ecj flex ftp g++ gawk gcc \
@@ -264,8 +265,8 @@ sudo apt-get -y install \
   lib32ncurses-dev lib32stdc++6 lib32z1-dev libacl1-dev libc6-dev-i386 libcap-dev libelf-dev \
   libglib2.0-dev libgnutls28-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev \
   libstring-crc32-perl libtool-bin libusb-dev libxml2-dev libzstd-dev locales make ncftp net-tools \
-  netcat-openbsd patch patchutils perl pkg-config pv python3 rsync sharutils sqlite3 subversion sudo texinfo \
-  unar unzip uuid-dev wget zip zlib1g-dev
+  netcat-openbsd patch patchutils perl pkg-config pv python3 rpcsvc-proto rsync sharutils sqlite3 \
+  subversion sudo texinfo unar unzip uuid-dev wget zip zlib1g-dev
 ```
 
   - Ubuntu 23/24/25 64-bit:

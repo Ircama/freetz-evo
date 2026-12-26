@@ -1,5 +1,35 @@
 # Neuigkeiten
 
+### 2026-12-06
+After the broken uploads of release firmware, AVM also published a broken upload of the 7620 sources: this file has 0 bytes on osp.avm.de.<br>
+
+  - See [source-files-FRITZ.Box_7620-miami-08.51.tar.gz](https://osp.avm.de/fritzbox/fritzbox-7620/source-files-FRITZ.Box_7620-miami-08.51.tar.gz)<br>
+
+### 2026-12-05
+Some firmware updates published by AVM are incomplete: the following .image files are truncated.<br>
+`tar tvf` reports: `tar: Unexpected EOF in archive` - `tar: Error is not recoverable: exiting now`<br>
+
+See<br>
+
+   - [FRITZ.Powerline_1240_AX.275.08.51.image](https://download.avm.de/fritzpowerline/fritzpowerline-1240-ax/deutschland/fritz.os/FRITZ.Powerline_1240_AX.275.08.51.image) (md5:`b1b2febfde2325d9dd471091b32e0fe9`)
+   - [FRITZ.Powerline_1240_AX.275.08.51.image](https://download.avm.de/fritzpowerline/fritzpowerline-1240-ax/other/fritz.os/FRITZ.Powerline_1240_AX.275.08.51.image) (md5:`b1b2febfde2325d9dd471091b32e0fe9`)
+   - [FRITZ.Powerline_1260.249.08.51.image](https://download.avm.de/fritzpowerline/fritzpowerline-1260/deutschland/fritz.os/FRITZ.Powerline_1260.249.08.51.image) (md5:`0a0078fc893fab952aacf1caa08551ab`)
+   - [FRITZ.Powerline_1260.249.08.51.image](https://download.avm.de/fritzpowerline/fritzpowerline-1260/other/fritz.os/FRITZ.Powerline_1260.249.08.51.image) (md5:`0a0078fc893fab952aacf1caa08551ab`)
+   - [FRITZ.Powerline_1260E.157.08.51.image](https://download.avm.de/fritzpowerline/fritzpowerline-1260e/deutschland/fritz.os/FRITZ.Powerline_1260E.157.08.51.image) (md5:`4948b9ae847941e7cf6ede73992fdfaf`)
+   - [FRITZ.Powerline_1260E.157.08.51.image](https://download.avm.de/fritzpowerline/fritzpowerline-1260e/other/fritz.os/FRITZ.Powerline_1260E.157.08.51.image) (md5:`f17abe7b040e16d2cecdfa1bdc69b0dc`)
+
+### 2026-11-29
+Reminder: the default login method has been changed to the web-based `new-login`.<br>
+The password hashes of the old and the new method are not compatible.
+After an update the Freetz-EVO web interface password is therefore `freetz`, unless a password for `new-login` has already been set.
+Unlike upstream Freetz-NG, Freetz-EVO does not use the AVM device password from the label as default password.<br>
+You can also set your own password before updating Freetz.<br>
+
+See<br>
+
+   - [Resetting the password](https://ircama.github.io/freetz-evo/make/mod/#resetting-the-password)<br>
+   - [Changing the login method](https://ircama.github.io/freetz-evo/make/mod/#changing-the-login-method)<br>
+
 ### 2026-11-21
 In der letzten Zeit hat es Sicherheitsverbesserungen rund um das Freetz-Webinterface gegeben.
 Es wurden `modcgi` und `haserl` gepatch und ein CSRF-Schutz eingebaut.
@@ -11,6 +41,11 @@ Außerdem wurde das Package [Stunnel](make/stunnel) überarbeitet, es ermöglich
 In der Standardkonfiguration nutzt es der HTTPS-Zertifikat welches im Fritzos hinterlegt ist,
 also entweder ein selbst generiertes oder hochgeladenes.
 Auf das Freetz-Webif kann nach dem Starten von Stunnel über Port `:4433` statt wie bisher `:81` zugegriffen werden: `https://fritz.box:4433/`
+
+Siehe<br>
+
+   - [Passwort zurücksetzen](https://freetz-ng.github.io/freetz-ng/make/mod/#passwort-zurucksetzen)<br>
+   - [Standardloginverfahren ändern](https://freetz-ng.github.io/freetz-ng/make/mod/#standardloginverfahren-andern)<br>
 
 ### 2026-11-13
 Eine Firmware kann als "Reproducible build" (`FREETZ_REPRODUCIBLE`) gebaut werden, dh bei<br>

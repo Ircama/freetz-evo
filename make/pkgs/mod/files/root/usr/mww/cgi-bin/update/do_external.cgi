@@ -1,14 +1,5 @@
-#!/usr/bin/haserl -u 250000 -U /var/tmp -H /usr/lib/mww/do_external_handler.sh
+#!/bin/sh
 
-<%
-if [ -e /tmp/ex_update.done ]; then
-	rm -f /tmp/ex_update.done
-	exit
-fi
-
-. /usr/lib/libmodcgi.sh
-csrf_require_post
-
-cgi_error "$(lang de:"External-Update fehlgeschlagen." en:"external update failed.")"
-%>
+. /usr/lib/mww/haserl_login.sh
+exec /usr/lib/mww/do_external.cgi
 

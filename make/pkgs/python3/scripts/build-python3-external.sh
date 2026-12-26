@@ -58,7 +58,7 @@ if [ -z "$PYTHON_VERSION" ]; then
 fi
 
 # Create version-specific variables
-PYTHON_VERSION_SHORT="${PYTHON_VERSION/./}"  # 3.14 -> 314
+PYTHON_VERSION_SHORT="${PYTHON_VERSION/./}"  # 3.15 -> 315
 
 # Extract target architecture from build directory
 TARGET_ARCH=$(echo "$PYTHON_BUILD_DIR" | sed 's|packages/\(target-[^/]*\)/.*|\1|')

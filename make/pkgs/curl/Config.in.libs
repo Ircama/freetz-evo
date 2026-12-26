@@ -51,11 +51,6 @@ config FREETZ_LIB_libcurl
 
 		endchoice
 
-		config FREETZ_LIB_libcurl_WITH_CA_BUNDLE
-			bool "Select CA-bundle" if FREETZ_LIB_libcurl
-			default n
-			select FREETZ_PACKAGE_CA_BUNDLE
-
 	endif # FREETZ_LIB_libcurl_WITH_SSL
 
 	config FREETZ_LIB_libcurl_WITH_CA_BUNDLE
@@ -76,7 +71,7 @@ config FREETZ_LIB_libcurl
 			depends on !FREETZ_SEPARATE_AVM_UCLIBC
 
 		config FREETZ_LIB_libcurl_WITH_VERSION_CURRENT
-			bool "8.23.0"
+			bool "8.24.0"
 			depends on FREETZ_SEPARATE_AVM_UCLIBC
 
 	endchoice

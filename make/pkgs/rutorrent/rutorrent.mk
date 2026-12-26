@@ -1,6 +1,6 @@
-$(call PKG_INIT_BIN, 5.3.1)
+$(call PKG_INIT_BIN, 5.3.30)
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.gz
-$(PKG)_HASH:=338d89c7842381b350e359f63d6595aa36d2472b22d8b6f02294d6ddcfd9ecb1
+$(PKG)_HASH:=1152ed14d4a83f8c19a38ed81e34678c2ce7ee2548251bc1ffc99775a638c8d9
 $(PKG)_SITE:=https://github.com/Novik/ruTorrent/archive/refs/tags
 ### WEBSITE:=https://github.com/Novik/ruTorrent
 ### MANPAGE:=https://github.com/Novik/ruTorrent/wiki
@@ -35,16 +35,16 @@ PLUGIN_NELU_SITE:=https://github.com/nelu/rutorrent-thirdparty-plugins/archive/r
 PLUGIN_NELU_DIR:=$(SOURCE_DIR)/rutorrent-thirdparty-plugins-$(PLUGIN_NELU_VERSION)
 
 # filemanager plugin
-PLUGIN_FILEMANAGER_VERSION:=v1.5.1
+PLUGIN_FILEMANAGER_VERSION:=v1.6.0
 PLUGIN_FILEMANAGER_SOURCE:=nelu-rutorrent-filemanager-$(PLUGIN_FILEMANAGER_VERSION).tar.gz
-PLUGIN_FILEMANAGER_HASH:=f90d4fa2f73136402fc0865c468e89b9bcd4b3995ec6b298e65d03cf28f644bf
+PLUGIN_FILEMANAGER_HASH:=77394c8e3d6ba829432568b26dfced651a9549843ce83f8aae8822089869959a
 PLUGIN_FILEMANAGER_SITE:=https://github.com/nelu/rutorrent-filemanager/archive/refs/tags
 PLUGIN_FILEMANAGER_DIR:=$(SOURCE_DIR)/rutorrent-filemanager-$(subst v,,$(PLUGIN_FILEMANAGER_VERSION))
 
 # freetz-filemanager plugin (Freetz-NG enhanced version with p7zip RAR support)
-PLUGIN_FREETZ_FILEMANAGER_VERSION:=v1.0.0
+PLUGIN_FREETZ_FILEMANAGER_VERSION:=v1.1.0
 PLUGIN_FREETZ_FILEMANAGER_SOURCE:=ircama-rutorrent-freetz-filemanager-$(PLUGIN_FREETZ_FILEMANAGER_VERSION).tar.gz
-PLUGIN_FREETZ_FILEMANAGER_HASH:=a6c3885de7faa4fe8db1723279e1ee375854dc982559cfbdb80af751c6be640f
+PLUGIN_FREETZ_FILEMANAGER_HASH:=2c971df530d41a5e4c35a9ea4675b261d5e4d89c3c11071f63786a4fb4faee0e
 PLUGIN_FREETZ_FILEMANAGER_SITE:=https://github.com/Ircama/rutorrent-freetz-filemanager/archive/refs/tags
 PLUGIN_FREETZ_FILEMANAGER_DIR:=$(SOURCE_DIR)/rutorrent-freetz-filemanager-$(subst v,,$(PLUGIN_FREETZ_FILEMANAGER_VERSION))
 
@@ -212,22 +212,23 @@ ifeq ($(strip $(FREETZ_PACKAGE_RUTORRENT_PLUGIN_FREETZ_FILEMANAGER)),y)
 	# Remove filemanager from base plugins since we'll install the enhanced version
 	$(RM) -rf $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/plugins/filemanager
 endif
-	# Override settings.php with rTorrent 0.16+ compatible version (removes obsolete to_kb test)
-	cp $(RUTORRENT_PKG_MAKE_DIR)/files/rutorrent/settings.php $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/php/settings.php
 	# Remove unnecessary files
 	$(RM) -rf $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/.git*
 	$(RM) -rf $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/.github
 	$(RM) -f $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/.gitignore
 	$(RM) -f $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/.gitattributes
+	# Development files, not needed on the device
+	$(RM) -rf $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/tests
+	$(RM) -f $(addprefix $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/,eslint.config.mjs phpstan.neon nginx-example.conf)
 	# Install 3rd party plugins
 	@echo ">>> Installing 3rd party plugins..." $(SILENT)
 	# autodl-irssi plugin
 	$(call UNPACK_TARBALL,$(DL_DIR)/$(AUTODL_RUTORRENT_SOURCE),$(SOURCE_DIR))
 	cp -a $(AUTODL_RUTORRENT_DIR) $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/plugins/autodl-irssi
 	$(RM) -rf $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/plugins/autodl-irssi/.git*
-	# rutorrentMobile plugin
+	# rutorrentMobile plugin: ruTorrent ships a newer version among its base plugins
 	$(call UNPACK_TARBALL,$(DL_DIR)/$(PLUGIN_MOBILE_SOURCE),$(SOURCE_DIR))
-	cp -a $(PLUGIN_MOBILE_DIR) $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/plugins/mobile
+	[ -d $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/plugins/mobile ] || cp -a $(PLUGIN_MOBILE_DIR) $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/plugins/mobile
 	$(RM) -rf $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/plugins/mobile/.git*
 	# nelu thirdparty plugins (extract once, copy multiple plugins)
 	$(call UNPACK_TARBALL,$(DL_DIR)/$(PLUGIN_NELU_SOURCE),$(SOURCE_DIR))
@@ -294,9 +295,9 @@ ifeq ($(strip $(FREETZ_PACKAGE_RUTORRENT_PLUGIN_TOGGLEDETAILS)),y)
 	$(RM) -rf $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/plugins/toggle_details_button/.git*
 endif
 ifeq ($(strip $(FREETZ_PACKAGE_RUTORRENT_PLUGIN_TRACKERSTATUS)),y)
-	# trackerstatus plugin
+	# trackerstatus plugin: ruTorrent ships a newer version among its base plugins
 	$(call UNPACK_TARBALL,$(DL_DIR)/$(PLUGIN_TRACKERSTATUS_SOURCE),$(SOURCE_DIR))
-	cp -a $(PLUGIN_TRACKERSTATUS_DIR) $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/plugins/trackerstatus
+	[ -d $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/plugins/trackerstatus ] || cp -a $(PLUGIN_TRACKERSTATUS_DIR) $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/plugins/trackerstatus
 	$(RM) -rf $(RUTORRENT_PKG_RUTORRENT_WEBDIR)/plugins/trackerstatus/.git*
 endif
 	# Add include of freetz_config.php to config.php for dynamic SCGI socket configuration

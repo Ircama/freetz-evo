@@ -16,9 +16,9 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
 ### C
 
-  * **[ca-bundle 2026-11-05](ca-bundle-host.md)<a id='ca-bundle-host'></a>**<br>
+  * **[ca-bundle 2026-12-03](ca-bundle-host.md)<a id='ca-bundle-host'></a>**<br>
 
-  * **[cmake 4.4.5](cmake-host.md)<a id='cmake-host'></a>**<br>
+  * **[cmake 4.5.2](cmake-host.md)<a id='cmake-host'></a>**<br>
 
   * **[config 4286648](config-host.md)<a id='config-host'></a>**<br>
 
@@ -60,7 +60,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
 ### K
 
-  * **[kconfig 7.3](kconfig-host.md)<a id='kconfig-host'></a>**<br>
+  * **[kconfig 7.4](kconfig-host.md)<a id='kconfig-host'></a>**<br>
 
   * **[kmod 34.3](kmod-host.md)<a id='kmod-host'></a>**<br>
 
@@ -70,7 +70,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
   * **[lzma1 465](lzma1-host.md)<a id='lzma1-host'></a>**<br>
 
-  * **[lzma2 5.8.4](lzma2-host.md)<a id='lzma2-host'></a>**<br>
+  * **[lzma2 5.8.5](lzma2-host.md)<a id='lzma2-host'></a>**<br>
 
   * **[lzma2eva 1.0](lzma2eva-host.md)<a id='lzma2eva-host'></a>**<br>
 
@@ -80,7 +80,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
   * **[make 4.4.1](make-host.md)<a id='make-host'></a>**<br>
 
-  * **[meson 1.12.1](meson-host.md)<a id='meson-host'></a>**<br>
+  * **[meson 1.13.1](meson-host.md)<a id='meson-host'></a>**<br>
 
   * **[mklibs 0.1.46](mklibs-host.md)<a id='mklibs-host'></a>**<br>
 
@@ -100,17 +100,19 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
 ### O
 
-  * **[openssl 3.5.9](openssl-host.md)<a id='openssl-host'></a>**<br>
+  * **[openssl 3.5.10](openssl-host.md)<a id='openssl-host'></a>**<br>
 
 ### P
 
-  * **[patchelf 0.14.5/0.19.3](patchelf-host.md)<a id='patchelf-host'></a>**<br>
-
   * **[patch 2.8](patch-host.md)<a id='patch-host'></a>**<br>
+
+  * **[patchelf 0.14.5/0.19.3](patchelf-host.md)<a id='patchelf-host'></a>**<br>
 
   * **[pkgconf 3.0.7](pkgconf-host.md)<a id='pkgconf-host'></a>**<br>
 
   * **[prelink 20131005](prelink-host.md)<a id='prelink-host'></a>**<br>
+
+  * **[protobuf 3.21.12](protobuf-host.md)<a id='protobuf-host'></a>**<br>
 
   * **[pseudo 1.9.11](pseudo-host.md)<a id='pseudo-host'></a>**<br>
 
@@ -122,7 +124,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
   * **[python3-attrs 26.1.0](python3-attrs-host.md)<a id='python3-attrs-host'></a>**<br>
 
-  * **[python3 3.15.2](python3-host.md)<a id='python3-host'></a>**<br>
+  * **[python3 3.15.3](python3-host.md)<a id='python3-host'></a>**<br>
 
   * **[python3-jsonschema 4.26.0](python3-jsonschema-host.md)<a id='python3-jsonschema-host'></a>**<br>
 
@@ -160,7 +162,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
   * **[tichksum 1.0](tichksum-host.md)<a id='tichksum-host'></a>**<br>
 
-  * **[tools 2026-11-22](tools-host.md)<a id='tools-host'></a>**<br>
+  * **[tools 2026-12-19](tools-host.md)<a id='tools-host'></a>**<br>
 
 ### U
 

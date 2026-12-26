@@ -55,10 +55,12 @@ BLE2UART_GATEWAY_CARGO_FEATURES:=freetz
 BLE2UART_GATEWAY_THEENGS_DEP:=
 endif
 
+# The toolchain directory must come last in PATH: it also holds target binaries
+# (e.g. curl) that would hide the host tools used here.
 $(BLE2UART_GATEWAY_THEENGS_LIB):
 	@$(call _ECHO,preparing)
 	set -e; mkdir -p $(BLE2UART_GATEWAY_THEENGS_DIR); cd $(BLE2UART_GATEWAY_THEENGS_DIR); \
-	export PATH="$(TARGET_TOOLCHAIN_STAGING_DIR)/usr/bin:$(TARGET_MAKE_PATH):$$PATH"; \
+	export PATH="$$PATH:$(TARGET_MAKE_PATH)"; \
 	fetch() { \
 		if [ ! -f "$$2" ] || ! echo "$$3  $$2" | sha256sum -c --status 2>/dev/null; then \
 			curl -fsL --retry 3 -o "$$2" "$$1"; \

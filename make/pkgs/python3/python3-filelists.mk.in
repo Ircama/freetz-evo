@@ -26,6 +26,7 @@ usr/lib/python$(PYTHON3_MAJOR_VERSION)/lib-old
 usr/lib/python$(PYTHON3_MAJOR_VERSION)/lib-tk
 usr/lib/python$(PYTHON3_MAJOR_VERSION)/plat-linux2/regen
 usr/lib/python$(PYTHON3_MAJOR_VERSION)/plat-linux3
+usr/lib/python$(PYTHON3_MAJOR_VERSION)/profiling/sampling
 usr/lib/python$(PYTHON3_MAJOR_VERSION)/wsgiref.egg-info
 usr/share
 endef
@@ -76,9 +77,15 @@ define PyMod3/cmath/files
 usr/lib/python$(PYTHON3_MAJOR_VERSION)/lib-dynload/cmath.so
 endef
 
+define PyMod3/cprofile/dirs
+usr/lib/python$(PYTHON3_MAJOR_VERSION)/profiling
+usr/lib/python$(PYTHON3_MAJOR_VERSION)/profiling/tracing
+endef
 define PyMod3/cprofile/files
 usr/lib/python$(PYTHON3_MAJOR_VERSION)/lib-dynload/_lsprof.so
 usr/lib/python$(PYTHON3_MAJOR_VERSION)/cProfile.py*
+usr/lib/python$(PYTHON3_MAJOR_VERSION)/profiling/*.py*
+usr/lib/python$(PYTHON3_MAJOR_VERSION)/profiling/tracing/*.py*
 endef
 
 define PyMod3/csv/files

@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # Check if externalized, otherwise use standard path
-if [ -f "/mod/external/usr/bin/python3.14.bin" ]; then
+if [ -f "/mod/external/usr/bin/python3.15.bin" ]; then
 	export PYTHONHOME="/mod/external/usr"
 	# Include both external and freetz libs for external installation
 	export LD_LIBRARY_PATH="/mod/external/usr/lib:/usr/lib/freetz${LD_LIBRARY_PATH:+:}${LD_LIBRARY_PATH}"
@@ -11,4 +11,4 @@ else
 	export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}${LD_LIBRARY_PATH:+:}/usr/lib/freetz"
 fi
 
-exec "${PYTHONHOME}/bin/python3.14.bin" -B -m pip "$@"
+exec "${PYTHONHOME}/bin/python3.15.bin" -B -m pip "$@"

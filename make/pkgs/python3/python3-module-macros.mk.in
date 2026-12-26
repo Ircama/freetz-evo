@@ -53,8 +53,9 @@ define Build/PyMod3/Generic
                 ./setup.py $(2) build_ext --include-dirs=$(PYTHON3_STAGING_INC_DIR) --library-dirs=$(PYTHON3_STAGING_LIB_DIR) \
         )
         # setup.py builds may emit host-tagged extension suffixes; normalize installed files to target EXT_SUFFIX.
-        $(if $(strip $(4)),find $(strip $(4)) -type f -name "*.cpython-*-*-linux-gnu.so" | while read -r so; do \
-                new_so="$$(echo "$$so" | sed -E 's/\.cpython-([0-9]+)-[^/]*\.so$$/.cpython-\1.so/')"; \
+        # Python 3.15 also tags the stable ABI (.abi3-<platform>.so): the target only looks for .abi3.so
+        $(if $(strip $(4)),find $(strip $(4)) -type f \( -name "*.cpython-*-*-linux-gnu.so" -o -name "*.abi3-*.so" -o -name "*.abi3t-*.so" \) | while read -r so; do \
+                new_so="$$(echo "$$so" | sed -E -e 's/\.cpython-([0-9]+)-[^/]*\.so$$/.cpython-\1.so/' -e 's/\.(abi3t?)-[^/]*\.so$$/.\1.so/')"; \
                 [ "$$new_so" = "$$so" ] || mv "$$so" "$$new_so"; \
         done)
         $(if $(strip $(4)),find $(strip $(4)) -type f -name "*.so" -exec $(TARGET_STRIP) \{\} \+)
@@ -104,8 +105,9 @@ define Build/PyMod3/Pip
                         . \
         )
         # Wheel builds may embed host platform tags in .so filenames; normalize to target EXT_SUFFIX.
-        find $($(strip $(1))_DEST_DIR)$(PYTHON3_SITE_PKG_DIR) -type f -name "*.cpython-*-*-linux-gnu.so" | while read -r so; do \
-                new_so="$$(echo "$$so" | sed -E 's/\.cpython-([0-9]+)-[^/]*\.so$$/.cpython-\1.so/')"; \
+        # Python 3.15 also tags the stable ABI (.abi3-<platform>.so): the target only looks for .abi3.so
+        find $($(strip $(1))_DEST_DIR)$(PYTHON3_SITE_PKG_DIR) -type f \( -name "*.cpython-*-*-linux-gnu.so" -o -name "*.abi3-*.so" -o -name "*.abi3t-*.so" \) | while read -r so; do \
+                new_so="$$(echo "$$so" | sed -E -e 's/\.cpython-([0-9]+)-[^/]*\.so$$/.cpython-\1.so/' -e 's/\.(abi3t?)-[^/]*\.so$$/.\1.so/')"; \
                 [ "$$new_so" = "$$so" ] || mv "$$so" "$$new_so"; \
         done
         find $($(strip $(1))_DEST_DIR)$(PYTHON3_SITE_PKG_DIR) -type f -name "*.so" -exec $(TARGET_STRIP) \{\} \+ 2>/dev/null || true

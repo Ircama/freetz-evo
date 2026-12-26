@@ -14,7 +14,6 @@
   "metadata": {
     "description": "32-bit Linux with uClibc (Freetz-EVO i686)",
     "host_tools": true,
-    "std": true,
     "tier": 3
   },
   "os": "linux",

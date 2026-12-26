@@ -8,9 +8,9 @@ All relevant options are available under **Packages** in `make menuconfig`.
 
 ## Download and torrent tools
 
-### rTorrent 0.16.7 with ruTorrent 5.2.10
+### rTorrent 0.16.32 with ruTorrent 5.3.30
 
-rTorrent is a high-performance, low-footprint BitTorrent client running as a daemon, controllable over an SCGI/XML-RPC interface. Freetz-EVO ships version 0.16.7 — a significant improvement over the version available in Freetz-NG — along with a completely reworked **ruTorrent 5.2.10** web interface. ruTorrent is served via an integrated PHP backend and provides a full-featured, browser-based torrent management UI: adding/removing torrents, per-torrent priority and bandwidth settings, tracker management, file selection, RSS feeds, and plugin-based extensibility.
+rTorrent is a high-performance, low-footprint BitTorrent client running as a daemon, controllable over an SCGI/XML-RPC interface. Freetz-EVO ships version 0.16.32 — a significant improvement over the version available in Freetz-NG — along with a completely reworked **ruTorrent 5.3.30** web interface. ruTorrent is served via an integrated PHP backend and provides a full-featured, browser-based torrent management UI: adding/removing torrents, per-torrent priority and bandwidth settings, tracker management, file selection, RSS feeds, and plugin-based extensibility.
 
 The ruTorrent integration in Freetz-EVO includes a CGI backend, an init script, and a dedicated configuration page in the Freetz web interface. The package depends on `libxmlrpc` for the SCGI/RPC interface and on `curl` (with CA bundle) for HTTPS tracker validation.
 

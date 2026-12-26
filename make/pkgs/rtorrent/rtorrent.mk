@@ -1,6 +1,6 @@
-$(call PKG_INIT_BIN, 0.16.13)
+$(call PKG_INIT_BIN, 0.16.32)
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.gz
-$(PKG)_HASH:=fbc800582974733bae5b785561780e38364e4659e9bb8abe8b2bc0a1e0d96e19
+$(PKG)_HASH:=9e974d3580efa29294d8351bb8bd7c6aada84820e056affdd907114c2924bc55
 $(PKG)_SITE:=https://github.com/rakshasa/rtorrent/releases/download/v$($(PKG)_VERSION)
 ### WEBSITE:=https://github.com/rakshasa/rtorrent
 ### MANPAGE:=https://github.com/rakshasa/rtorrent/wiki
@@ -11,9 +11,9 @@ $(PKG)_SITE:=https://github.com/rakshasa/rtorrent/releases/download/v$($(PKG)_VE
 
 # libTorrent by rakshasa
 # (distinct from libtorrent-rasterbar used by qBittorrent/Deluge)
-LIBTORRENT_RAKSHASA_VERSION:=0.16.13
+LIBTORRENT_RAKSHASA_VERSION:=0.16.32
 LIBTORRENT_SOURCE:=libtorrent-$(LIBTORRENT_RAKSHASA_VERSION).tar.gz
-LIBTORRENT_HASH:=4c166ce75351534886d8d3062c93fddb1bf41b4a8384c783784d94c76e6749ad
+LIBTORRENT_HASH:=61600ffd7c05f78c9e08bef5b977a043ca6695b430f46fb91c4de73f885d9b06
 LIBTORRENT_SITE:=https://github.com/rakshasa/rtorrent/releases/download/v$(LIBTORRENT_RAKSHASA_VERSION)
 LIBTORRENT_DIR:=$(SOURCE_DIR)/libtorrent-$(LIBTORRENT_RAKSHASA_VERSION)
 
@@ -46,7 +46,6 @@ LIBTORRENT_CONFIGURE_OPTIONS += --prefix=/usr
 LIBTORRENT_CONFIGURE_OPTIONS += --enable-static=$(if $(FREETZ_PACKAGE_RTORRENT_STATIC),yes,no)
 LIBTORRENT_CONFIGURE_OPTIONS += --enable-shared=$(if $(FREETZ_PACKAGE_RTORRENT_STATIC),no,yes)
 LIBTORRENT_CONFIGURE_OPTIONS += --disable-instrumentation
-LIBTORRENT_CONFIGURE_OPTIONS += --enable-aligned
 
 # Intermediate variables to avoid double expansion in shell commands
 RTORRENT_PKG_DIR := $($(PKG)_DIR)
@@ -62,6 +61,10 @@ $(DL_DIR)/libtorrent-$(LIBTORRENT_RAKSHASA_VERSION).tar.gz:
 # Build libtorrent
 $(LIBTORRENT_BINARY): $(DL_DIR)/libtorrent-$(LIBTORRENT_RAKSHASA_VERSION).tar.gz
 	$(call UNPACK_TARBALL,$<,$(SOURCE_DIR))
+	# libtorrent refuses pieces.memory.max below 512 MB, too much for most devices: allow 32 MB
+	sed -i -e 's/bytes < (uint64_t{512} << 20)/bytes < (uint64_t{32} << 20)/' -e 's/must be at least 512 MB/must be at least 32 MB/' \
+		$(LIBTORRENT_DIR)/src/torrent/runtime/memory_manager.cc
+	grep -q 'bytes < (uint64_t{32} << 20)' $(LIBTORRENT_DIR)/src/torrent/runtime/memory_manager.cc
 	@echo ">>> Building libtorrent in $(LIBTORRENT_DIR)" $(SILENT)
 	(cd $(LIBTORRENT_DIR) && \
 		export $(TARGET_CONFIGURE_ENV) \

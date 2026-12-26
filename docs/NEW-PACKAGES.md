@@ -11,7 +11,7 @@ For deeper coverage of specific areas, see also:
 - [Multimedia](MULTIMEDIA.md) — torrent clients, elFinder, Gerbera UPnP/DLNA, miniupnpd
 - [Rust](RUST.md) — rust-host, 650-rust-cargo.mk, Rust package collection
 - [Go](GO.md) — go-host, Go cross-compilation, Go package collection
-- [Python](PYTHON.md) — Python 3.14, 70+ packages, tkinter/X11, Home Assistant
+- [Python](PYTHON.md) — Python 3.15, 70+ packages, tkinter/X11, Home Assistant
 - [EVO Skin](EVO-SKIN.md) — responsive UI, dark mode, PWA, session login, freetz_proxy
 
 ---
@@ -96,7 +96,7 @@ For deeper coverage of specific areas, see also:
 | **[`yq`](make/yq.md)** 4.53.2 | YAML, JSON, and XML processor for config automation. | EVO only |
 | **[`ttyd`](make/ttyd.md)** 1.7.7 | Web-based terminal server: exposes any shell command over WebSocket; CGI page embeds a full xterm.js terminal with 7 themes, fullscreen, search, font-size controls, and canvas renderer. | EVO only |
 | **[`aria2`](make/aria2.md)** / **AriaNg** | Multi-protocol download utility (HTTP, FTP, BitTorrent, Metalink) with a full web UI (AriaNg) and CGI integration. | EVO only |
-| **[`rTorrent`](make/rtorrent.md)** 0.16.7 / **[`ruTorrent`](make/rutorrent.md)** 5.2.10 | Feature-rich BitTorrent client with a complete web interface, CGI backend, and config editor. | EVO only |
+| **[`rTorrent`](make/rtorrent.md)** 0.16.32 / **[`ruTorrent`](make/rutorrent.md)** 5.3.30 | Feature-rich BitTorrent client with a complete web interface, CGI backend, and config editor. | EVO only |
 | **[`aMUTorrent`](make/amutorrent.md)** 3.5.0 | Experimental torrent client with full Node.js backend and Express/WebSocket frontend. Bootstrap preconfigures local rTorrent via SCGI. DEVELOPER only. | EVO only |
 | **[`transmission`](make/transmission.md)** | Added integrated static frontend selectors in the Transmission submenu (`flood-for-transmission` 1.0.1, `TrguiNG web` 1.5.1, `Transmissionic web UI` 1.8.0, `transmission-web-control` commit snapshot), with package-level installation under `/usr/mww/*`; all available as selectable static frontends integrated in the Transmission package menu. | EVO only |
 | **[`freetz_proxy`](make/freetz-proxy.md)** | Lightweight CGI HTTPS↔HTTP reverse proxy and index gateway, with HTML/CSS/JS URL rewriting and CDN proxying. Accessible via MyFRITZ! and from the internet without port-forwarding. When included, the Fritz logo and the AVM user menu gain direct links to the Freetz menus (through the proxy). | EVO only |
@@ -111,7 +111,7 @@ For deeper coverage of specific areas, see also:
 | **[`unixODBC`](make/unixodbc.md)** 2.3.12 | ODBC driver-manager library package exporting `libodbc`, `libodbcinst`, and `libodbccr` for target-side database consumers such as PowerDNS `godbc`. | EVO only |
 | **[`PHP`](make/php.md)** 8.4 / 8.5 | Modern PHP interpreter with multi-version selection (5.6 legacy, 8.4, 8.5), bzip2, libxml2, libatomic support. | upstream has PHP 5.6 only |
 | **[`QuickJS`](make/quickjs.md)** (2026-03-23 git snapshot) | Lightweight embeddable JavaScript engine, packaged with `qjs` and optional `qjsc` compiler support. | EVO only |
-| **[`Python 3.14`](make/python3.md)** | Python 3.14 with zip-importer fix, patchelf RPATH support, and build scripts for external deployment. | upstream has 3.14 too |
+| **[`Python 3.15`](make/python3.md)** | Python 3.15 with zip-importer fix, patchelf RPATH support, and build scripts for external deployment. | upstream has 3.15 too |
 | **[`MicroPython`](make/micropython.md)** 1.27.0 | Lightweight Python implementation for constrained environments, including REPL, script execution, and optional micropython-lib modules. | EVO only |
 | **[`python3-cryptography`](make/python3-cryptography.md)** 48.0.0 | Python cryptography package with OpenSSL bindings and Rust-backed components, built for target using cross-compiled Rust/Cargo support. | EVO only |
 | **[`python3-ulid-transform`](make/python3-ulid-transform.md)** 2.2.9 | ULID creation/transformation module built via pyproject/pip with Rust/Cargo cross-build support. | EVO only |
@@ -152,7 +152,7 @@ For deeper coverage of specific areas, see also:
 | **[`libprofiler`](make/libprofiler.md)** (gperftools) | CPU profiler from gperftools; co-installed with libtcmalloc_minimal. | EVO only |
 | **[`libssl`](make/openssl.md)** (OpenSSL) | OpenSSL SSL/TLS library; legacy provider module `legacy.so` added for OpenSSL 3.x compatibility (deprecated algorithms via provider API). | EVO only |
 | **[`hidapi`](make/hidapi.md)** 0.15.0 | Multi-platform HID library (`libhidapi-hidraw.so`) using the Linux kernel's hidraw interface; enables applications to interface with HID-Class USB devices without libusb. Used by `ja11-config`. | EVO only |
-| **[`lame`](make/lame.md)** 3.100 | High-quality MPEG Audio Layer 3 (MP3) encoding library (`libmp3lame.so`); provides the LAME encoder for audio applications needing MP3 output. | EVO only |
+| **[`lame`](make/lame.md)** 4.0 | High-quality MPEG Audio Layer 3 (MP3) encoder: `lame` command line tool and encoding library (`libmp3lame.so`) for audio applications needing MP3 output. | EVO and NG |
 | **[`libixml`](make/libixml.md)** 11.1.7 | Lightweight XML parser library (`libixml.so`) distributed as part of the Portable UPnP SDK (libupnp); used by Gerbera and other UPnP applications for XML parsing. | EVO only |
 | **[`lirc`](make/lirc.md)** 0.10.2 | LIRC (Linux Infrared Remote Control) client library (`liblirc_client.so`); provides infrared remote control support for applications like `ncmpc`. | EVO only |
 | **[`openlibm`](make/openlibm.md)** | Portable standalone C math library (`libopenlibm.so`) for consistent libm behavior across platforms and toolchains. | EVO only |

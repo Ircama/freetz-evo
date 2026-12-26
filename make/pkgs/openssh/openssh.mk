@@ -47,6 +47,7 @@ $(PKG)_EXCLUDED += $(addprefix usr/lib/,$(filter-out $($(PKG)_LIB_BINARIES_INCLU
 $(PKG)_EXCLUDED += $(if $(FREETZ_PACKAGE_OPENSSH_sshd),,etc/default.openssh etc/init.d/rc.openssh usr/lib/cgi-bin/openssh.cgi)
 $(PKG)_EXCLUDED += $(if $(FREETZ_PACKAGE_OPENSSH_INTERNAL_CRYPTO),etc/default.openssh/rsa_key.def etc/default.openssh/dsa_key.def)
 $(PKG)_EXCLUDED += $(if $(FREETZ_PACKAGE_OPENSSH_VERSION_ABANDON),etc/default.openssh/mldsa44-ed25519_key.def)
+$(PKG)_EXCLUDED += $(if $(FREETZ_PACKAGE_OPENSSH_VERSION_ABANDON),,etc/default.openssh/dsa_key.def)
 
 $(PKG)_CONFIGURE_OPTIONS += --disable-etc-default-login
 $(PKG)_CONFIGURE_OPTIONS += --disable-lastlog
@@ -76,6 +77,7 @@ $($(PKG)_BIN_BINARIES_BUILD_DIR) $($(PKG)_SBIN_BINARIES_BUILD_DIR) $($(PKG)_LIB_
 	$(SUBMAKE) -C $(OPENSSH_DIR) \
 		EXTRA_CFLAGS="$(OPENSSH_EXTRA_CFLAGS)" \
 		EXTRA_LDFLAGS="$(OPENSSH_EXTRA_LDFLAGS)" \
+		-o ssh-sk-helper \
 		all
 
 $(foreach binary,$($(PKG)_BIN_BINARIES_BUILD_DIR),$(eval $(call INSTALL_BINARY_STRIP_RULE,$(binary),/usr/bin)))

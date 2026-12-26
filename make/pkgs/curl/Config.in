@@ -1,5 +1,5 @@
 config FREETZ_PACKAGE_CURL
-	bool "Curl 8.12.1/8.23.0 (binary only)"
+	bool "Curl 8.12.1/8.24.0 (binary only)"
 	default n
 	select FREETZ_LIB_libcurl if ! FREETZ_PACKAGE_CURL_STATIC
 	help
@@ -20,7 +20,7 @@ if FREETZ_PACKAGE_CURL
 			depends on FREETZ_LIB_libcurl_WITH_VERSION_ABANDON
 
 		config FREETZ_PACKAGE_CURL_VERSION_CURRENT
-			bool "8.23.0"
+			bool "8.24.0"
 			depends on FREETZ_LIB_libcurl_WITH_VERSION_CURRENT
 
 	endchoice
@@ -51,6 +51,12 @@ if FREETZ_PACKAGE_CURL
 		default n
 		help
 			Causes all libraries curl binary depends on to be linked in statically
+
+	config FREETZ_PACKAGE_CURL_REMOVE_WEBIF
+		bool "Remove webinterface"
+		default y
+		help
+			This option removes /etc/curlrc editing support.
 
 endif # FREETZ_PACKAGE_CURL
 

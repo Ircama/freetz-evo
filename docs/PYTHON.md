@@ -6,9 +6,9 @@ All relevant options are available under **Packages** in `make menuconfig`.
 
 ---
 
-## Python 3.14 interpreter
+## Python 3.15 interpreter
 
-Freetz-EVO ships **Python 3.14** with a number of FRITZ!Box-specific additions on top of the Freetz-NG base:
+Freetz-EVO ships **Python 3.15** with a number of FRITZ!Box-specific additions on top of the Freetz-NG base:
 
 - A **zip-importer fix** that correctly handles compressed `.zip` archives on the cramfs/squashfs firmware filesystem.
 - **patchelf RPATH support**: the Python binary's RPATH is fixed at install time so shared extension modules resolve correctly regardless of the firmware's library paths.

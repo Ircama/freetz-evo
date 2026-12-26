@@ -1640,7 +1640,9 @@ if [ "$DO_MOD" -gt 0 ]; then
 		# Flash-Info
 		[ "$FREETZ_ADD_FLASH_INFO" == "y" ] && echo1 "integrated Flash-Info"
 		# Rudi-Shell
-		[ "$FREETZ_ADD_RUDI" == "y" ] && echo1 "integrated Rudi-Shell"
+		[ "$FREETZ_ADD_RUDI_SHELL" == "y" ] && echo1 "integrated Rudi-Shell"
+		# Easter-Egg
+		[ "$FREETZ_ADD_EASTER_EGG" == "y" ] && echo1 "integrated Easter-Egg"
 
 		# .config
 		if [ "$FREETZ_DOT_CONFIG_DONOTADD" == "y" ]; then
@@ -1675,6 +1677,14 @@ if [ "$DO_MOD" -gt 0 ]; then
 						echo2 "${tagging_file}"
 						if [ -n "$tagging_tag" ]; then
 							[ -s "$tagging_tag" ] || continue
+							if [ "$4" == "fritz" ]; then
+								local tagging_viewbox="$(sed -n '1s/.* \(viewBox="[0-9. -]\+"\).*/\1/p' "$tagging_tag")"
+								if [ -n "$tagging_viewbox" ]; then
+									sed "0,/<svg[^>]*>/{s/\(<svg[^>]*[ \t]\)viewBox=\"[^\"]*\"/\1$tagging_viewbox/;}" -i "$tagging_file"
+									local tagging_css="${tagging_file%/assets/logos/*}/css/rd/illustrations.css"
+									[ -f "$tagging_css" ] && sed 's/\(\.illu--cable-web-activation>\.browser-window--intern-tab \.page__header>img{[^}]*margin-top:\)\.5rem/\1.3125rem/' -i "$tagging_css"
+								fi
+							fi
 							sed '0,/<svg[^>]*>/{s//&<svg>/;}' -i "$tagging_file"
 							echo "<svg>$(tail -n+2 "$tagging_tag")</svg>" >> $tagging_file
 							continue
@@ -2463,7 +2473,7 @@ if [ "$DO_PACK" -gt 0 ]; then
 			echo1 "fitimg file size: $(byte_to_mb $FITIMAGE_SIZE)"
 		else
 			FITIMAGE_LIMIT="$(( $FREETZ_AVM_HAS_FIT_IMG_SIZE *1024*1024 ))"
-			[ "$FITIMAGE_LIMIT" -eq 0 ] && error 1 "maximum fit size is invalid"
+			[ "$FITIMAGE_LIMIT" -eq 0 ] && FITIMAGE_LIMIT="$(( 999 *1024*1024 ))" && warn "maximum fit size is invalid"
 			let FITIMAGE_DIFF="FITIMAGE_SIZE-FITIMAGE_LIMIT"
 			echo1 "fitimg file size: $(byte_to_mb $FITIMAGE_SIZE), max $(byte_to_mb $FITIMAGE_LIMIT), free $(byte_to_mb $((-FITIMAGE_DIFF))) ($((-FITIMAGE_DIFF)) bytes)"
 			if [ "$FITIMAGE_SIZE" -gt "$FITIMAGE_LIMIT" ]; then
@@ -2513,7 +2523,7 @@ if [ "$DO_PACK" -gt 0 ]; then
 	# unmodified fit for fiber cpu
 	if [ -n "$FREETZ_AVM_HAS_AR7_LITE" ]; then
 		fit_src="${img_name%.*}.fit"
-		fit_dst="${AVM_FW_VERSION}-${AVM_FW_REVISION}.fit"
+		fit_dst="${AVM_FW_VERSION//./-}-${AVM_FW_REVISION}.fit"
 		ln -f "$FIRMWARE_DIR/var/tmp/fit-image" "$fit_src" 2>/dev/null || cp -p "$FIRMWARE_DIR/var/tmp/fit-image" "$fit_src"
 		hint "The fiber module needs an unmodified fit-image."
 		hint "Put '$fit_src'"
@@ -2521,6 +2531,15 @@ if [ "$DO_PACK" -gt 0 ]; then
 		hint "directory 'fit-image' with file name '$fit_dst'."
 		hint "Full path: '/var/media/ftp/fit-image/$fit_dst'"
 		hint "This should be done befor flashing this image!"
+	fi
+
+	#compat 2026/11 may be removed after publishing new release tag
+	if [ "$FREETZ_MENUCONFIG_NEWS261129" != "y" ]; then
+		hint "The form-based web login (new-login) is now the default login method."
+		hint "Its default password is 'freetz', please change it after the first login."
+		hint ""
+		hint "If the Freetz web password was changed and forgotten, reset it using the instructions below."
+		hint "See https://ircama.github.io/freetz-evo/make/mod/#resetting-the-password"
 	fi
 
 	# create the link images/latest.image to the just created .image

@@ -9,9 +9,9 @@ $(PKG)_CONDITIONAL_PATCHES+=uclibc-0.9.32
 $(PKG)_BINARIES_ALL := mkfs.f2fs fsck.f2fs
 $(PKG)_BINARIES := $(call PKG_SELECTED_SUBOPTIONS,$($(PKG)_BINARIES_ALL))
 
-# libtool places real ELF binaries in .libs/ subdirectories
-$(PKG)_BIN_MKFS_F2FS  := $($(PKG)_DIR)/mkfs/.libs/mkfs.f2fs
-$(PKG)_BIN_FSCK_F2FS  := $($(PKG)_DIR)/fsck/.libs/fsck.f2fs
+# libf2fs is linked statically (see --disable-shared), so libtool creates no .libs/ wrappers
+$(PKG)_BIN_MKFS_F2FS  := $($(PKG)_DIR)/mkfs/mkfs.f2fs
+$(PKG)_BIN_FSCK_F2FS  := $($(PKG)_DIR)/fsck/fsck.f2fs
 $(PKG)_BINARIES_BUILD_ALL := \
 	$($(PKG)_BIN_MKFS_F2FS) \
 	$($(PKG)_BIN_FSCK_F2FS)
@@ -23,6 +23,9 @@ $(PKG)_DEPENDS_ON += e2fsprogs
 $(PKG)_CONFIGURE_PRE_CMDS += $(AUTORECONF)
 $(PKG)_CONFIGURE_ENV += ac_cv_search_uuid_generate="-luuid"
 $(PKG)_CONFIGURE_ENV += ac_cv_file__git=no
+# libf2fs is private to these tools: do not depend on a shared library that is not installed
+$(PKG)_CONFIGURE_OPTIONS += --enable-static
+$(PKG)_CONFIGURE_OPTIONS += --disable-shared
 
 $(PKG_SOURCE_DOWNLOAD)
 $(PKG_UNPACKED)

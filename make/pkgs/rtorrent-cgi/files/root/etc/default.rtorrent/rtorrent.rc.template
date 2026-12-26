@@ -7,8 +7,8 @@
 #############################################################################
 
 # Networking
-network.port_range.set = 51413-51413
-network.port_random.set = no
+network.listen.port.range.set = 51413-51413
+network.listen.port.random.set = no
 network.bind_address.set = 0.0.0.0
 
 ## Daemon mode - COMMENTED OUT because rc.rtorrent init script uses
@@ -35,10 +35,10 @@ execute.throw = sh, -c, (cat,\
 dht.mode.set = __RTORRENT_DHT__
 
 # Adding public DHT servers for easy bootstrapping
-#####schedule2 = dht_node_1, 5, 0, "dht.add_node=router.utorrent.com:__RTORRENT_DHTPORT__"
-#####schedule2 = dht_node_2, 5, 0, "dht.add_node=dht.transmissionbt.com:6881"
-#####schedule2 = dht_node_3, 5, 0, "dht.add_node=router.bitcomet.com:6881"
-#####schedule2 = dht_node_4, 5, 0, "dht.add_node=dht.aelitis.com:6881"
+#####schedule = dht_node_1, 5, 0, "dht.add_node=router.utorrent.com:__RTORRENT_DHTPORT__"
+#####schedule = dht_node_2, 5, 0, "dht.add_node=dht.transmissionbt.com:6881"
+#####schedule = dht_node_3, 5, 0, "dht.add_node=router.bitcomet.com:6881"
+#####schedule = dht_node_4, 5, 0, "dht.add_node=dht.aelitis.com:6881"
 
 # Enable/disable peer exchange for torrents that aren't marked private. Disabled by default. (peer_exchange)
 protocol.pex.set = 1
@@ -61,9 +61,9 @@ protocol.encryption.set = allow_incoming,try_outgoing,enable_retry
 ## a ceiling of handles reserved for rTorrent's internal needs!
 ## NOTE: Values reduced for embedded FritzBox devices to prevent
 ## "Poll::process() event_error" issues with too many open sockets
-network.http.max_open.set = 50
-network.max_open_files.set = 400
-network.max_open_sockets.set = 200
+## Since rTorrent 0.16.21 this is the total for peers, files, HTTP and RPC;
+## 512 is the minimum accepted and leaves 336 sockets to the peers.
+system.sockets.max_size.set = 512
 
 ## Memory resource usage
 ## pieces.memory.max: RAM used for buffering torrent pieces (critical on low-RAM devices)
@@ -88,11 +88,10 @@ execute.nothrow = sh, -c, (cat, "echo >",\
     (session.path), "rtorrent.pid", " ",(system.pid))
 
 ## Other operational settings (check & adapt)
-encoding.add = UTF-8
 system.umask.set = 0027
 system.cwd.set = (directory.default)
 network.http.dns_cache_timeout.set = 25
-schedule2 = monitor_diskspace, 15, 60, ((close_low_diskspace, 100M))
+schedule = monitor_diskspace, 15, 60, ((close_low_diskspace, 100M))
 #pieces.hash.on_completion.set = no
 #view.sort_current = seeding, greater=d.ratio=
 #keys.layout.set = qwerty
@@ -113,9 +112,9 @@ method.insert = d.session_file, simple, "cat=(session.path), (d.hash), .torrent"
 
 ## Watch directories (add more as you like, but use unique schedule names)
 ## Add torrent
-schedule2 = watch_load, 11, 10, ((load.verbose, (cat, (cfg.watch), "load/*.torrent")))
+schedule = watch_load, 11, 10, ((load.verbose, (cat, (cfg.watch), "load/*.torrent")))
 ## Add & download straight away
-schedule2 = watch_start, 10, 10, ((load.start_verbose, (cat, (cfg.watch), "start/*.torrent")))
+schedule = watch_start, 10, 10, ((load.start_verbose, (cat, (cfg.watch), "start/*.torrent")))
 
 ## SCGI for ruTorrent - TCP socket (FritzBox configuration)
 ## Port 16891 is a high port unlikely to conflict with other services
@@ -125,15 +124,16 @@ network.send_buffer.size.set = 16M
 network.receive_buffer.size.set = 4M
 
 ## Logging:
-##   Levels = critical error warn notice info debug
-##   Groups = connection_* dht_* peer_* rpc_* storage_* thread_* tracker_* torrent_*
+##   General = errors events debug_trace
+##   Groups  = connection_* dht_* net_* peer_* protocol_* rpc_* session_* storage_* system_* torrent_* tracker_*
 print = (cat, "Logging to ", (cfg.logfile))
 log.open_file = "log", (cfg.logfile)
 
-log.add_output = "debug", "log"
+log.add_output = "errors", "log"
+log.add_output = "events", "log"
 #####log.add_output = "storage_debug", "log"
 #####log.add_output = "system", "log"
-#####log.add_output = "thread_debug", "log"
+#####log.add_output = "system_thread", "log"
 #####log.add_output = "protocol_storage_errors", "log"
 log.add_output = "tracker_dump", "log"
 log.add_output = "tracker_events", "log"

@@ -105,10 +105,10 @@ method.insert = cfg.session,  private|const|string, (cat,(cfg.basedir),"/session
 method.insert = cfg.watch,    private|const|string, (cat,(cfg.basedir),"/watch/")
 directory.default.set = (cat,(cfg.download))
 session.path.set = (cfg.session)
-schedule2 = watch_load, 10, 10, ((load.verbose, (cat, (cfg.watch), "load/*.torrent")))
-schedule2 = watch_start, 11, 10, ((load.start_verbose, (cat, (cfg.watch), "start/*.torrent")))
-network.port_range.set = 6881-6889
-network.port_random.set = yes
+schedule = watch_load, 10, 10, ((load.verbose, (cat, (cfg.watch), "load/*.torrent")))
+schedule = watch_start, 11, 10, ((load.start_verbose, (cat, (cfg.watch), "start/*.torrent")))
+network.listen.port.range.set = 6881-6889
+network.listen.port.random.set = yes
 network.scgi.open_port = 127.0.0.1:16891
 dht.mode.set = auto
 protocol.pex.set = yes
@@ -142,8 +142,8 @@ RTORRENT_RC_EOF
 		get_port)
 			RC_FILE="$BASEDIR/.rtorrent.rc"
 			if [ -f "$RC_FILE" ]; then
-				# Try to extract port from network.port_range.set
-				PORT=$(grep -E "^\s*network\.port_range\.set\s*=" "$RC_FILE" | sed -E 's/^[^=]*=\s*//' | sed 's/[^0-9-]//g' | cut -d'-' -f1)
+				# Extract the port (network.port_range.set before rTorrent 0.16.18)
+				PORT=$(grep -E "^\s*network\.(port_range|listen\.port\.range)\.set\s*=" "$RC_FILE" | sed -E 's/^[^=]*=\s*//' | sed 's/[^0-9-]//g' | cut -d'-' -f1)
 				[ -z "$PORT" ] && PORT="6881"
 				echo "{\"port\": \"$PORT\"}"
 			else
@@ -567,8 +567,8 @@ get_peer_port_from_rc() {
 	local port="6881"
 	
 	if [ -f "$rc_path" ]; then
-		# Try to extract port from network.port_range.set
-		local port_range=$(grep -E "^\s*network\.port_range\.set\s*=" "$rc_path" | head -1 | sed -E 's/^[^=]*=\s*//' | tr -d ' ')
+		# Extract the port (network.port_range.set before rTorrent 0.16.18)
+		local port_range=$(grep -E "^\s*network\.(port_range|listen\.port\.range)\.set\s*=" "$rc_path" | head -1 | sed -E 's/^[^=]*=\s*//' | tr -d ' ')
 		if [ -n "$port_range" ]; then
 			# Remove parentheses and extract first number
 			port=$(echo "$port_range" | sed 's/[^0-9-]//g' | cut -d'-' -f1)

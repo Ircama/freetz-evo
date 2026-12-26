@@ -89,7 +89,7 @@ The build involves three stages:
 
 ## Build Notes
 
-- **Python 3 host tools**: freetz has its own Python 3.14 at `tools/path/python3` that shadows any
+- **Python 3 host tools**: freetz has its own Python 3.15 at `tools/path/python3` that shadows any
   system Python during the build. numpy and Pillow are automatically installed into this interpreter
   by the `.mk` recipe (idempotent — subsequent builds skip re-installation if already present).
 

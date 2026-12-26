@@ -59,6 +59,11 @@ $(PKG)_DEPENDS_ON += jemalloc
 
 $(PKG)_DEPENDS_ON += $(STDCXXLIB)
 
+# patchelf-target fixes the RPATH of the binary and of the library
+ifeq ($(strip $(FREETZ_LIB_libaria2)),y)
+$(PKG)_DEPENDS_ON += patchelf-target-host
+endif
+
 # Track options that affect rebuild
 $(PKG)_REBUILD_SUBOPTS += FREETZ_PACKAGE_ARIA2_WITH_OPENSSL
 $(PKG)_REBUILD_SUBOPTS += FREETZ_PACKAGE_ARIA2_WITH_GNUTLS
@@ -234,7 +239,7 @@ $($(PKG)_BINARIES_TARGET_DIR): $($(PKG)_BINARIES_BUILD_DIR)
 	$(INSTALL_BINARY_STRIP)
 ifeq ($(strip $(FREETZ_LIB_libaria2)),y)
 	# Fix host staging RPATH baked in by libtool; on the device only /usr/lib/freetz exists
-	patchelf-target --set-rpath $(FREETZ_LIBRARY_DIR) $@
+	$(PATCHELF_TARGET) --set-rpath $(FREETZ_LIBRARY_DIR) $@
 endif
 
 ifeq ($(strip $(FREETZ_LIB_libaria2)),y)
@@ -250,7 +255,7 @@ $($(PKG)_LIBS_STAGING_DIR): $($(PKG)_LIBS_BUILD_DIR)
 # Note: libtool install-strip rewrites RPATH to the host staging libdir
 $($(PKG)_LIBS_TARGET_DIR): $($(PKG)_TARGET_LIBDIR)/%: $(TARGET_TOOLCHAIN_STAGING_DIR)/usr/lib/%
 	$(INSTALL_LIBRARY_STRIP)
-	patchelf-target --set-rpath $(FREETZ_LIBRARY_DIR) $@
+	$(PATCHELF_TARGET) --set-rpath $(FREETZ_LIBRARY_DIR) $@
 
 $(pkg): $($(PKG)_LIBS_STAGING_DIR)
 

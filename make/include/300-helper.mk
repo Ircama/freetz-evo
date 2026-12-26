@@ -280,8 +280,12 @@ endef
 # $1 - menuconfig file
 # $2 - (optional) dir name, if omitted "make/*" is used
 #
+# returns:
+#   the subdir names if $2 is given, otherwise the full paths (make/*/<name>),
+#   so that a package moved between make/libs and make/pkgs is detected
+#
 define genin-get-considered-packages
-$(shell cat $1 2>/dev/null | sed -r -n -e 's,^[ \t]*source[ \t]+"$(if $(strip $(2)),$(strip $(2)),make/[^/]+)/([^/]+)/(Config|external)[.]in(.libs)?.*,\1,p' | sort -u)
+$(shell cat $1 2>/dev/null | sed -r -n -e 's,^[ \t]*source[ \t]+"$(if $(strip $(2)),$(strip $(2))/([^/]+),(make/[^/]+/[^/]+))/(Config|external)[.]in(.libs)?.*,\1,p' | sort -u)
 endef
 
 #
@@ -299,8 +303,11 @@ endef
 # $3 - name of the file to look for in a
 # $4 - name of the file to look for in b
 #
+# returns:
+#   full paths, see genin-get-considered-packages
+#
 define get-subdirs-containing2
-$(shell { find -L $(strip $(1)) -maxdepth 2 -name "$(strip $(3))" -printf "%h\n";find -L $(strip $(2)) -maxdepth 2 -name "$(strip $(4))" -printf "%h\n"; } | sed -r -e 's,^$(strip $(1))/,,;s,^$(strip $(2))/,,' | sort -u)
+$(shell { find -L $(strip $(1)) -maxdepth 2 -name "$(strip $(3))" -printf "%h\n";find -L $(strip $(2)) -maxdepth 2 -name "$(strip $(4))" -printf "%h\n"; } | sort -u)
 endef
 
 #

@@ -36,7 +36,7 @@ config FREETZ_PACKAGE_DOMOTICZ
 		   extern/minizip, extern/jwtcpp, extern/libwebem) are downloaded and
 		   unpacked by the package, because GitHub source archives never
 		   contain submodule contents.
-		 - Embedded Python plugin support is enabled (links libpython3.14),
+		 - Embedded Python plugin support is enabled (links libpython3.15),
 		   dzVents/Lua event scripts use the tree's Lua 5.4.
 		 - The built-in updater is disabled. OpenZWave (Z-Wave) and Telldus
 		   (Tellstick) are compiled in: the OpenZWave device database is

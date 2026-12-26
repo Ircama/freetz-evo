@@ -48,7 +48,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[exiv2 (image metadata library) 0.28.8](exiv2.md)<a id='exiv2'></a>**<br>
     Exiv2 is a C++ library for reading and writing image metadata, supporting Exif, IPTC, XMP, ICC profiles and more. Requires uClibc 1.0.58 or newer (older uClibc versions fail to compile exiv2 0.28.x due to -Werror=sign-compare warnings). https://exiv2.org/
 
-  * **[expat: libexpat (libexpat.so) 2.7.5/2.10.0](expat.md)<a id='expat'></a>**<br>
+  * **[expat: libexpat (libexpat.so) 2.7.5/2.11.0](expat.md)<a id='expat'></a>**<br>
     This is Expat, a C library for parsing XML, written by James Clark. Expat is a stream-oriented XML parser. This means that you register handlers with the parser before starting the parse. These handlers are called when the parser discovers the associated structures in the document being parsed. A start tag is an example of the kind of structures for which you may register handlers.
 
 ### F
@@ -70,13 +70,13 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
 ### G
 
-  * **[gensio: libgensio (libgensio.so) 3.0.4](gensio.md)<a id='gensio'></a>**<br>
+  * **[gensio: libgensio (libgensio.so) 3.0.5](gensio.md)<a id='gensio'></a>**<br>
     Gensio - a library for abstracting stream I/O. Provides network and serial I/O with support for TCP, UDP, serial devices, telnet, SSL/TLS, and more.
 
   * **[gettext (libintl.so) 1.0](gettext.md)<a id='gettext'></a>**<br>
     GNU Internationalization library
 
-  * **[glib2: libglib (libglib-2.0.so) 2.32.4/2.90.1](glib2.md)<a id='glib2'></a>**<br>
+  * **[glib2: libglib (libglib-2.0.so) 2.32.4/2.90.3](glib2.md)<a id='glib2'></a>**<br>
     GLib is a library containing many useful C routines for things such as trees, hashes, and lists.
 
   * **[gmp: GNU MP Bignum Library (libgmp.so) 6.3.0](gmp.md)<a id='gmp'></a>**<br>
@@ -127,9 +127,6 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
     MIT Kerberos 5 core runtime library required by software using Kerberos authentication.
 
 ### L
-
-  * **[lame: libmp3lame (libmp3lame.so) 3.100](lame.md)<a id='lame'></a>**<br>
-    LAME is a high quality MP3 (MPEG Audio Layer 3) encoding library.
 
   * **[ldns: libldns (libldns.so) 1.7.1](ldns.md)<a id='ldns'></a>**<br>
     The goal of ldns is to simplify DNS programming, it supports recent RFCs like the DNSSEC documents, and allows developers to easily create software conforming to current RFCs, and experimental software for current Internet Drafts. A secondary benefit of using ldns is speed; ldns is written in C it should be a lot faster than Perl.
@@ -216,7 +213,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[libdaemon (libdaemon.so) 0.14](libdaemon.md)<a id='libdaemon'></a>**<br>
     Libdaemon is a lightweight C library that eases the writing of UNIX daemons.
 
-  * **[libdeflate (libdeflate.so) 1.26](libdeflate.md)<a id='libdeflate'></a>**<br>
+  * **[libdeflate (libdeflate.so) 1.27](libdeflate.md)<a id='libdeflate'></a>**<br>
     Heavily optimized library for DEFLATE/zlib/gzip compression and decompression
 
   * **[libdnet (libdnet.so) 665](libdnet.md)<a id='libdnet'></a>**<br>
@@ -240,7 +237,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[libexif: EXIF library (libexif.so) 0.6.26](libexif.md)<a id='libexif'></a>**<br>
     libexif is a library for parsing, editing, and saving EXIF data.
 
-  * **[libffi (libffi.so) 3.8.1](libffi.md)<a id='libffi'></a>**<br>
+  * **[libffi (libffi.so) 3.8.3](libffi.md)<a id='libffi'></a>**<br>
     libffi is a library that really only provides the lowest, machine dependent layer of a fully featured foreign function interface. A layer must exist above libffi that handles type conversions for values passed between the two languages. ffi stands for Foreign Function Interface. A foreign function interface is the popular name for the interface that allows code written in one language to call code written in another language.
 
   * **[libffmpegthumbnailer (video thumbnail generator) 2.2.3](libffmpegthumbnailer.md)<a id='libffmpegthumbnailer'></a>**<br>
@@ -330,7 +327,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[libosip2 (libosip2.so) 3.5.0](libosip2.md)<a id='libosip2'></a>**<br>
     GNU oSIP library, a Session Initiation Protocol (SIP) implementation.
 
-  * **[libpcap (libpcap.so) 1.1.1/1.11.0](libpcap.md)<a id='libpcap'></a>**<br>
+  * **[libpcap (libpcap.so) 1.1.1/1.11.1](libpcap.md)<a id='libpcap'></a>**<br>
     libpcap is a system-independent interface for user-level packet capture. libpcap provides a portable framework for low-level network monitoring. Applications include network statistics collection, security monitoring, network debugging, etc.
 
   * **[libpng: PNG library (libpng.so) 1.6.59](libpng.md)<a id='libpng'></a>**<br>
@@ -419,7 +416,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
   * **[LMDB (liblmdb.so) 0.9.33](lmdb.md)<a id='lmdb'></a>**<br>
 
-  * **[LZ4 (liblz4.so) 1.11.1](lz4.md)<a id='lz4'></a>**<br>
+  * **[LZ4 (liblz4.so) 1.12.0](lz4.md)<a id='lz4'></a>**<br>
     LZ4 is a very fast lossless compression algorithm, providing compression speed at 400 MB/s per core, scalable with multi-cores CPU. It also features an extremely fast decoder, with speed in multiple GB/s per core, typically reaching RAM speed limits on multi-core systems.
 
   * **[lzma1 465](lzma1.md)<a id='lzma1'></a>**<br>
@@ -483,7 +480,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[pcre: libpcre (libpcre.so) - DEPRECATED 8.45](pcre.md)<a id='pcre'></a>**<br>
     A Perl Compatible Regular Expression library
 
-  * **[pcre2: libpcre2 (libpcre2-8.so) 10.49](pcre2.md)<a id='pcre2'></a>**<br>
+  * **[pcre2: libpcre2 (libpcre2-8.so) 10.50](pcre2.md)<a id='pcre2'></a>**<br>
     A Perl Compatible Regular Expression library
 
   * **[Pixman (libpixman-1.so) 0.46.4](pixman.md)<a id='pixman'></a>**<br>
@@ -502,7 +499,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[popt: libpopt (libpopt.so) 1.19](popt.md)<a id='popt'></a>**<br>
     The popt library exists essentially for parsing command line options.
 
-  * **[protobuf-c: libprotobuf-c (libprotobuf-c.so) 1.1.0](protobuf-c.md)<a id='protobuf-c'></a>**<br>
+  * **[protobuf-c: libprotobuf-c (libprotobuf-c.so) 1.5.2](protobuf-c.md)<a id='protobuf-c'></a>**<br>
     Library providing a flexible, efficient, automated mechanism for serializing structured data.
 
   * **[pugixml (C++ XML processing library) 1.16](pugixml.md)<a id='pugixml'></a>**<br>
@@ -597,7 +594,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
 ### Y
 
-  * **[yaml: libyaml (libyaml.so) 0.2.5](yaml.md)<a id='yaml'></a>**<br>
+  * **[yaml: libyaml (libyaml.so) 0.2.7](yaml.md)<a id='yaml'></a>**<br>
     LibYAML is a YAML 1.1 configuration file parser and emitter.
 
   * **[yaml-cpp (libyaml-cpp.so) 0.8.0](yaml-cpp.md)<a id='yaml-cpp'></a>**<br>

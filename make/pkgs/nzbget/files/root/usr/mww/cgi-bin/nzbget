@@ -1,4 +1,5 @@
 #!/bin/sh
+. /usr/lib/libmodcgi.sh
 . /usr/lib/libmodredir.sh
 if [ -s /etc/nzbget.conf ]; then
 	ngport="$(sed -n 's/^ControlPort=//p' /etc/nzbget.conf)"
@@ -7,3 +8,4 @@ if [ -s /etc/nzbget.conf ]; then
 fi
 
 redirect "http://${nguser}${ngpass}$(self_host):${ngport:-6789}/" "nzbget"
+

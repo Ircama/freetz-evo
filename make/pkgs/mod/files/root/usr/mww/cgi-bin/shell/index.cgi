@@ -103,12 +103,18 @@ cat << EOF
 			ajax.setRequestHeader("Content-length", params.length);
 			ajax.setRequestHeader("Connection", "close");
 			ajax.send(params);
+			if (ajax.getResponseHeader("X-Freetz-Login-Required") === "1") {
+				window.location.reload();
+				return null;
+			}
 			return ajax.responseText;
 		}
 		function RudiEdit() {
 			busyStart("$(lang de:"Lade Datei..." en:"Loading file...")");
 			window.setTimeout(function () {
-				output.innerHTML=ajax_exec("script=cat "+file.value);
+				var response = ajax_exec("script=cat "+file.value);
+				if (response === null) return;
+				output.innerHTML=response;
 				code.value=output.firstChild ? output.firstChild.nodeValue : "";
 				exec.value="$(lang de:"Editieren" en:"Edit")";
 				editing=1;
@@ -122,7 +128,7 @@ cat << EOF
 			busyStart(editing ? "$(lang de:"Speichere..." en:"Saving...")" : "$(lang de:"F&uuml;hre Skript aus..." en:"Running script...")");
 			window.setTimeout(function () {
 				if(editing){
-					ajax_exec('script=echo "'+encodeURIComponent(code.value)+'" > '+file.value);
+					if (ajax_exec('script=echo "'+encodeURIComponent(code.value)+'" > '+file.value) === null) return;
 					code.value="";
 					output.innerHTML="$(lang de:"Editiert!" en:"Edited!")";
 					exec.value="$(lang de:"Skript ausf&uuml;hren" en:"Run script")";
@@ -135,7 +141,9 @@ cat << EOF
 						busyStop();
 					}
 					else{
-						output.innerHTML=ajax_exec("script="+encodeURIComponent(code.value));
+						var response = ajax_exec("script="+encodeURIComponent(code.value));
+						if (response === null) return;
+						output.innerHTML=response;
 						setShellOutput();
 						busyStop();
 					}
@@ -161,7 +169,7 @@ cat << EOF
 		</form>
 		<tr><td><label for="file2edit">$(lang de:"Rudi-Edit" en:"Rudi edit")</label></td><td><div class="shell-row"><input type="text" id="file2edit" value="/var/tmp/tmp.txt" size=50 style="box-sizing:border-box"><input type="button" value="$(lang de:"Datei editieren" en:"Edit file")" onClick="RudiEdit()"></div></td></tr>
 	</table>
-	<iframe name="upload" style="width: 0; height: 0; visibility: hidden;"></iframe>
+	<iframe name="upload" style="width: 0; height: 0; visibility: hidden;" onload="if (this.contentDocument && this.contentDocument.getElementById('login')) window.location.reload();"></iframe>
 	<pre id="shell_output">---</pre>
 EOF
 cgi_end

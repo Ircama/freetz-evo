@@ -1,7 +1,7 @@
-$(call PKG_INIT_LIB, 3.8.1)
-$(PKG)_LIB_VERSION:=8.5.1
+$(call PKG_INIT_LIB, 3.8.3)
+$(PKG)_LIB_VERSION:=8.5.3
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.gz
-$(PKG)_HASH:=81e879c094cc5ec3186c48510c6385ac6b3e866192e8bc71a35245703757ee40
+$(PKG)_HASH:=ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2
 $(PKG)_SITE:=https://github.com/libffi/libffi/releases/download/v$($(PKG)_VERSION),ftp://sourceware.org/pub/libffi
 ### WEBSITE:=http://sourceware.org/libffi
 ### CHANGES:=https://github.com/libffi/libffi/releases
@@ -12,6 +12,10 @@ $(PKG)_STAGING_BINARY:=$(TARGET_TOOLCHAIN_STAGING_DIR)/usr/lib/libffi.so.$($(PKG
 $(PKG)_TARGET_BINARY:=$($(PKG)_TARGET_DIR)/libffi.so.$($(PKG)_LIB_VERSION)
 
 $(PKG)_DEPENDS_ON += wget-host
+
+$(PKG)_CONFIGURE_PRE_CMDS += $(AUTORECONF)
+
+$(PKG)_CONFIGURE_ENV += $(if $(FREETZ_TARGET_UCLIBC_HAS_multiple_libs),ac_cv_search_pthread_atfork=-lpthread)
 
 $(PKG)_CONFIGURE_OPTIONS += --enable-shared
 $(PKG)_CONFIGURE_OPTIONS += --enable-static

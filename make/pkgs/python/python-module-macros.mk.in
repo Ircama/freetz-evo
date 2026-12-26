@@ -39,6 +39,9 @@ define HostPython2
 		export STRIP="$(TARGET_STRIP)"; \
 		export CPPFLAGS="-I$(PYTHON_STAGING_INC_DIR)"; \
 		export CFLAGS="$(TARGET_CFLAGS) -I$(PYTHON_STAGING_INC_DIR) -D_Py_LONG_BIT=32"; \
+		export PKG_CONFIG_PATH="$(TARGET_TOOLCHAIN_STAGING_DIR)/lib/pkgconfig:$(TARGET_TOOLCHAIN_STAGING_DIR)/share/pkgconfig"; \
+		export PKG_CONFIG_LIBDIR="$(TARGET_TOOLCHAIN_STAGING_DIR)/lib/pkgconfig:$(TARGET_TOOLCHAIN_STAGING_DIR)/share/pkgconfig"; \
+		export PKG_CONFIG_SYSROOT_DIR="$(TARGET_TOOLCHAIN_STAGING_DIR)"; \
 		export GIT_PAGER="cat"; \
 		export _PYTHON_HOST_PLATFORM="$(GNU_TARGET_NAME)"; \
 		export _PYTHON_SYSCONFIGDATA_NAME="_sysconfigdata"; \

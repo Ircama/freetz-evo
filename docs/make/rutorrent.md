@@ -2,8 +2,8 @@
 
 ## Current packaged version
 
-- ruTorrent: `5.3.1`
-- Upstream release: `v5.3.1`
+- ruTorrent: `5.3.30`
+- Upstream release: `v5.3.30`
 - Package recipe: `make/pkgs/rutorrent/rutorrent.mk`
 - Steward: Ircama
 
@@ -21,11 +21,10 @@ The package can install:
 
 The ruTorrent package in this tree is not a plain upstream copy. After unpacking the upstream release, the recipe preserves and reapplies several local customizations:
 
-1. `php/settings.php` is overridden with the local Freetz version for rTorrent 0.16+ compatibility.
-2. `conf/config.php` is patched to auto-load `freetz_config.php` for dynamic SCGI and top-directory configuration.
-3. `index.php` is provided locally as a WebCFG auth gate for direct `/rutorrent/` access.
-4. `rtorrent_xmlrpc_proxy.php` is provided locally to expose an authenticated XMLRPC-to-SCGI proxy.
-5. Local config templates and fallback `share/settings` data are copied after the upstream files.
+1. `conf/config.php` is patched to auto-load `freetz_config.php` for dynamic SCGI and top-directory configuration.
+2. `index.php` is provided locally as a WebCFG auth gate for direct `/rutorrent/` access.
+3. `rtorrent_xmlrpc_proxy.php` is provided locally to expose an authenticated XMLRPC-to-SCGI proxy.
+4. Local config templates and fallback `share/settings` data are copied after the upstream files.
 
 These customizations are intentionally preserved during upgrades.
 
@@ -47,16 +46,13 @@ The package supports official/base plugin installation plus several bundled thir
 - `toggle_details_button`
 - `trackerstatus`
 
-## Notes for this version bump
+## Notes for version 5.3.30
 
-Upstream `v5.3.1` keeps the paths used by the local Freetz overlays, including:
-
-- `conf/config.php`
-- `php/settings.php`
-- `index.html`
-- `plugins/httprpc/action.php`
-
-This allows the package to move from `5.2.10` to `5.3.1` without changing the local overlay strategy.
+- PHP 7.4 or later is required, so the package can no longer be used with `PHP5`.
+- The local override of `php/settings.php` was dropped: the upstream file supports rTorrent 0.16.32.
+- `mobile` and `trackerstatus` are now taken from the ruTorrent base plugins, which contain newer versions. The bundled third-party copies are used only when the base plugins are disabled.
+- The upstream `tests` directory and other development files are not installed.
+- `$httpVerifyCertificates` in `conf/config.php` is enabled by default: feeds and indexers with a self-signed or expired certificate need it set to `false`.
 
 ## Related packages
 

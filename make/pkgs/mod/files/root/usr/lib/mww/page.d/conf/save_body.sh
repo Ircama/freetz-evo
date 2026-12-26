@@ -33,23 +33,30 @@ apply_changes() {
 			start_stop $startORstop websrv "$OLDSTATUS_websrv"
 			;;
 		mod)
-			start_stop $startORstop rudi "$OLDSTATUS_rudi"
-			start_stop $startORstop swap "$OLDSTATUS_swap"
-			# external
-			if [ -x /mod/etc/init.d/rc.external ]; then
-				if [ "$startORstop" == "stop" ]; then
-					NEW_EXTERNAL_DIRECTORY="$(echo "$settings" | sed -ne "/MOD_EXTERNAL_DIRECTORY/s/MOD_EXTERNAL_DIRECTORY='\(.*\)'/\1/p")"
-					[ "$MOD_EXTERNAL_DIRECTORY" != "$NEW_EXTERNAL_DIRECTORY" ] && RELOAD_external="true"
-					NEW_EXTERNAL_BEHAVIOUR="$(echo "$settings" | sed -ne "/MOD_EXTERNAL_BEHAVIOUR/s/MOD_EXTERNAL_BEHAVIOUR='\(.*\)'/\1/p")"
-					[ "$MOD_EXTERNAL_BEHAVIOUR" != "$NEW_EXTERNAL_BEHAVIOUR" ] && RELOAD_external="true"
+			# Einstellungen
+			if $default || [ "$ID" != "webcfg" ]; then
+				start_stop $startORstop swap "$OLDSTATUS_swap"
+				# external
+				if [ -x /mod/etc/init.d/rc.external ]; then
+					$default && RELOAD_external="true"
+					if [ "$startORstop" == "stop" ]; then
+						NEW_EXTERNAL_DIRECTORY="$(echo "$settings" | sed -ne "/MOD_EXTERNAL_DIRECTORY/s/MOD_EXTERNAL_DIRECTORY='\(.*\)'/\1/p")"
+						[ -n "$NEW_EXTERNAL_DIRECTORY" ] && [ "$MOD_EXTERNAL_DIRECTORY" != "$NEW_EXTERNAL_DIRECTORY" ] && RELOAD_external="true"
+						NEW_EXTERNAL_BEHAVIOUR="$(echo "$settings" | sed -ne "/MOD_EXTERNAL_BEHAVIOUR/s/MOD_EXTERNAL_BEHAVIOUR='\(.*\)'/\1/p")"
+						[ -n "$NEW_EXTERNAL_BEHAVIOUR" ] && [ "$MOD_EXTERNAL_BEHAVIOUR" != "$NEW_EXTERNAL_BEHAVIOUR" ] && RELOAD_external="true"
+					fi
+					[ "$RELOAD_external" == "true" ] && start_stop $startORstop external "$OLDSTATUS_external"
 				fi
-				[ "$RELOAD_external" == "true" ] && start_stop $startORstop external "$OLDSTATUS_external"
 			fi
-			#webcfg
-			if [ "$startORstop" == "start" -a "$OLDSTATUS_webcfg" != "stopped" ]; then
-				echo "$(lang de:"Starte das Freetz-Webinterface in 9 Sekunden neu" en:"Restarting the Freetz webinterface in 9 seconds")!"
-				echo "$(lang de:"Wenn die Aktion im Browser nicht abgeschlossen wird, bitte in der CLI ausfuehren:" en:"If the action does not complete in the browser, run this in CLI:") /mod/etc/init.d/rc.webcfg restart"
-				/mod/etc/init.d/rc.webcfg force-restart 9 >/dev/null 2>&1 &
+			# Weboberfläche
+			if $default || [ "$ID" == "webcfg" ]; then
+				start_stop $startORstop rudi "$OLDSTATUS_rudi"
+				#webcfg
+				if [ "$startORstop" == "start" ] && [ "$OLDSTATUS_webcfg" != "stopped" ]; then
+					echo "$(lang de:"Starte das Freetz-Webinterface in 9 Sekunden neu" en:"Restarting the Freetz webinterface in 9 seconds")!"
+					echo "$(lang de:"Wenn die Aktion im Browser nicht abgeschlossen wird, bitte in der CLI ausfuehren:" en:"If the action does not complete in the browser, run this in CLI:") /mod/etc/init.d/rc.webcfg restart"
+					/mod/etc/init.d/rc.webcfg force-restart 9 >/dev/null 2>&1 &
+				fi
 			fi
 			/usr/lib/mod/reg-status reload
 			/usr/bin/modhosts load
@@ -119,6 +126,7 @@ else
 fi
 
 # default functions for $package.save
+pkg_modcgi() { modcgi "$@"; }
 #apply
 pkg_pre_save() { :; }
 pkg_apply_save() { :; }
@@ -166,7 +174,7 @@ if [ -r "/mod/etc/default.$package/$package.cfg" ]; then
 			vars="${vars:+$vars:}${var#$prefix}"
 		done
 
-		settings=$(modcgi "$vars" "$package")
+		settings=$(pkg_modcgi "$vars" "$package")
 	fi
 fi
 
@@ -177,16 +185,22 @@ if [ -r "/mod/etc/default.$package/$package.cfg" ]; then
 	echo
 	if ! $default; then
 		echo -n 'Saving settings ... '
+		if [ "$package" == "mod" ]; then
+			timeout_setting="$(echo "$settings" | sed -n '/^MOD_HTTPD_SESSIONTIMEOUT=/p')"
+			[ -n "$timeout_setting" ] && [ "$timeout_setting" != "MOD_HTTPD_SESSIONTIMEOUT='$MOD_HTTPD_SESSIONTIMEOUT'" ] && mod-sessions clean # dont extend expired sessions
+		fi
 		echo "$settings" | modconf set "$package" -
 		echo 'done.'
 		echo -n "Saving $package.cfg ... "
 		modconf save "$package"
+		[ "$package" == "mod" ] && [ "$MOD_HTTPD_SESSIONTIMEOUT" != "$(modconf value MOD_HTTPD_SESSIONTIMEOUT mod)" ] && mod-sessions clean # apply shorter timeout to sessions
 		echo 'done.'
 	else
 		echo -n 'Restoring defaults ... '
 		modconf default "$package"
 		echo 'done.'
 	fi
+	[ "$package" == "mod" ] && [ "${MOD_HTTPD_SECURE:-no}" != "$(modconf value MOD_HTTPD_SECURE mod)" ] && mod-sessions erase # invalidate sessions after https-force switch
 	echo
 	{
 		apply_changes start "$package"

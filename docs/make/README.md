@@ -5,7 +5,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
 ### A
 
-  * **[ACME.sh 3.1.7](acme.md)<a id='acme'></a>**<br>
+  * **[ACME.sh 3.1.8](acme.md)<a id='acme'></a>**<br>
     A pure Unix shell script implementing ACME client protocol.
 
   * **[age 1.3.1 (binaries only)](age.md)<a id='age'></a>**<br>
@@ -14,7 +14,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[aMUTorrent 3.5.0 - DEVELOPER](amutorrent.md)<a id='amutorrent'></a>**<br>
     Experimental package, needs Node.js: installs aMUTorrent as a service with full Node.js, with the frontend built on the host system and the Express/WebSocket backend running on the target. The bootstrap preconfigures a local rTorrent via SCGI directly to 127.0.0.1:${RTORRENT_SCGI_PORT:-16891} when available. The page http://fritz.box:81/amutorrent/ redirects to the service port (4000 by default) and displays a diagnostic page if the daemon is not running. Note: the Node.js porting on the target is not yet considered functional; for this reason the package remains in developer mode, disabled by default, and should not be considered ready for normal use.
 
-  * **[Apache2 2.4.71 (binary only)](apache2.md)<a id='apache2'></a>**<br>
+  * **[Apache2 2.4.72 (binary only)](apache2.md)<a id='apache2'></a>**<br>
     The Apache httpd server
 
   * **[aria2 1.37.0/AriaNg 1.3.13 (HTTP(s)/(s)FTP/Torrent/Metalink downloader)](aria2.md)<a id='aria2'></a>**<br>
@@ -106,7 +106,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
 ### C
 
-  * **[CA-bundle 2026-11-05](ca-bundle.md)<a id='ca-bundle'></a>**<br>
+  * **[CA-bundle 2026-12-03](ca-bundle.md)<a id='ca-bundle'></a>**<br>
     The Mozilla CA certificate store in PEM format, see https://www.curl.se/docs/caextract.html Size of uncompressed file is about 250 KB.
 
   * **[caddy 2.11.2 (binary only)](caddy.md)<a id='caddy'></a>**<br>
@@ -148,7 +148,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[Ctorrent dnh3.3.2 (binary only) - DEPRECATED](ctorrent.md)<a id='ctorrent'></a>**<br>
     CTorrent is a BitTorrent client written in the C programming language, known to be a very robust and mature programming language, which produces fast and optimized application.
 
-  * **[Curl 8.12.1/8.23.0 (binary only)](curl.md)<a id='curl'></a>**<br>
+  * **[Curl 8.12.1/8.24.0 (binary only)](curl.md)<a id='curl'></a>**<br>
     Curl is a command line tool for transferring files with URL syntax, supporting FTP, FTPS, HTTP, HTTPS, GOPHER, TELNET, DICT, FILE and LDAP. Curl supports HTTPS certificates, HTTP POST, HTTP PUT, FTP uploading, kerberos, HTTP form based upload, proxies, cookies, user+password authentication, file transfer resume, http proxy tunneling and a busload of other useful tricks.
 
   * **<u>CurlFtpFS 0.9.2 - DEPRECATED</u><a id='curlftpfs'></a>**<br>
@@ -192,7 +192,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[Dnsmasq 2.80/2.93](dnsmasq.md)<a id='dnsmasq'></a>**<br>
     Combined DHCP, DNS and TFTP server.
 
-  * **[Dropbear 2026.94](dropbear.md)<a id='dropbear'></a>**<br>
+  * **[Dropbear 2026.95](dropbear.md)<a id='dropbear'></a>**<br>
     Dropbear SSH server and client Dropbear is a relatively small SSH 2 server and client. It runs on a variety of POSIX-based platforms. Dropbear is open source software, distributed under a MIT-style license. Dropbear is particularly useful for "embedded"-type Linux (or other Unix) systems, such as wireless routers. Features - A small memory footprint suitable for memory-constrained environments - Dropbear can compile to a 110kB statically linked binary with uClibc on x86 (only minimal options selected) - Dropbear server implements X11 forwarding, and authentication-agent forwarding for OpenSSH clients - Can run from inetd or standalone - Compatible with OpenSSH ~/.ssh/authorized_keys public key authentication - The server, client, keygen, and key converter can be compiled into a single binary (a la busybox) - Features can easily be disabled when compiling to save space TCP forwarding support
 
   * **[dtach 0.9 (binary only)](dtach.md)<a id='dtach'></a>**<br>
@@ -230,6 +230,9 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[eza 0.23.4](eza.md)<a id='eza'></a>**<br>
 
 ### F
+
+  * **[Fastfetch 2.72.0 (binary only)](fastfetch.md)<a id='fastfetch'></a>**<br>
+    Fastfetch displays system information in a terminal. This version requires a target compiler with C23 support.
 
   * **[FFmpeg 5.1.10/7.1.5](ffmpeg.md)<a id='ffmpeg'></a>**<br>
     FFmpeg is a complete, cross-platform solution to record, convert and stream audio and video.
@@ -348,10 +351,10 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **<u>iftop 0.17 (binary only) - DEPRECATED</u><a id='iftop'></a>**<br>
     iftop does for network usage what top(1) does for CPU usage. It listens to network traffic on a named interface and displays a table of current bandwidth usage by pairs of hosts. Handy for answering the question "why is our ADSL link so slow?". WWW: http://www.ex-parrot.com/pdw/iftop/
 
-  * **[IGMPproxy 0.4](igmpproxy.md)<a id='igmpproxy'></a>**<br>
+  * **[IGMPproxy 0.5](igmpproxy.md)<a id='igmpproxy'></a>**<br>
     IGMPproxy is a simple dynamic Multicast Routing Daemon using only IGMP signalling. It's intended for simple forwarding of Multicast traffic between networks.
 
-  * **[ImageMagick 7.1.0-62/7.1.2-36 (binary only)](imagemagick.md)<a id='imagemagick'></a>**<br>
+  * **[ImageMagick 7.1.0-62/7.1.2-38 (binary only)](imagemagick.md)<a id='imagemagick'></a>**<br>
     ImageMagick is a robust collection of tools and libraries to read, write, and manipulate an image in many image formats, including popular formats like TIFF, JPEG, PNG, PDF, PhotoCD, and GIF. With ImageMagick, you can create images dynamically, making it suitable for Web applications. You can also resize, rotate, sharpen, color-reduce, or add special effects to an image and save your completed work in many different image formats. Image processing operations are available from the command line as well as through C, C++, and PERL-based programming interfaces.
 
   * **[Inadyn-mt 02.28.10 - DEPRECATED](inadyn-mt.md)<a id='inadyn-mt'></a>**<br>
@@ -369,7 +372,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[iodine 0.7.0 - DEPRECATED](iodine.md)<a id='iodine'></a>**<br>
     iodine lets you tunnel IPv4 data through a DNS server. This can be usable in different situations where internet access is firewalled, but DNS queries are allowed.
 
-  * **[iPerf3 3.3/3.22.1 (binary only)](iperf.md)<a id='iperf'></a>**<br>
+  * **[iPerf3 3.3/3.22.2 (binary only)](iperf.md)<a id='iperf'></a>**<br>
     iPerf3 is a tool for active measurements of the maximum achievable bandwidth on IP networks. It supports tuning of various parameters related to timing, buffers and protocols (TCP, UDP, SCTP with IPv4 and IPv6). For each test it reports the bandwidth, loss, and other parameters. S. https://github.com/esnet/iperf for more details.
 
   * **<u>IPsec-tools 0.7.2 - DEPRECATED</u><a id='ipsec-tools'></a>**<br>
@@ -412,6 +415,9 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
     Knockd is a port-knock server. It listens to all traffic on an ethernet (or PPP) interface, looking for special "knock" sequences of port-hits.
 
 ### L
+
+  * **[LAME 4.0 (binary only)](lame.md)<a id='lame'></a>**<br>
+    Encode WAV audio as MP3.
 
   * **[lazygit 0.61.1 (binary only)](lazygit.md)<a id='lazygit'></a>**<br>
     This package cross-compiles the upstream Go sources and installs the lazygit executable on the target. Can be externalized to save flash memory.
@@ -578,10 +584,10 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[OpenSSH 9.3p2/10.6p2](openssh.md)<a id='openssh'></a>**<br>
     OpenSSH is the premier connectivity tool for remote login with the SSH protocol. It encrypts all traffic to eliminate eavesdropping, connection hijacking, and other attacks. In addition, OpenSSH provides a large suite of secure tunneling capabilities, several authentication methods, and sophisticated configuration options.
 
-  * **[OpenSSL 0.9.8zh/1.0.2u/1.1.1w/3.0.22/3.5.9 (binary only)](openssl.md)<a id='openssl'></a>**<br>
+  * **[OpenSSL 0.9.8zh/1.0.2u/1.1.1w/3.0.22/3.5.10 (binary only)](openssl.md)<a id='openssl'></a>**<br>
     This package contains the OpenSSL command-line utility.
 
-  * **[OpenVPN 2.4.12/2.5.11/2.6.23/2.7.9](openvpn.md)<a id='openvpn'></a>**<br>
+  * **[OpenVPN 2.4.12/2.5.11/2.6.24/2.7.10](openvpn.md)<a id='openvpn'></a>**<br>
     VPN Server
 
   * **[oxker 0.13.2](oxker.md)<a id='oxker'></a>**<br>
@@ -595,7 +601,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[pcpnatpmp: PCP/NAT-PMP client 1.0.0 (binary only)](pcpnatpmp.md)<a id='pcpnatpmp'></a>**<br>
     Port Control Protocol (PCP) and NAT-PMP client library Implements client side of PCP (RFC 6887) and NAT-PMP (RFC 6886) protocols. Switch to NAT-PMP is done automatically by version negotiation. This library enables any network application to manage network edge device (e.g. to create NAT mapping or ask router for specific flow treatment).
 
-  * **[PCSC-lite 1.9.5/2.5.3 (binary only)](pcsc-lite.md)<a id='pcsc-lite'></a>**<br>
+  * **[PCSC-lite 1.9.5/2.5.5 (binary only)](pcsc-lite.md)<a id='pcsc-lite'></a>**<br>
     The purpose of PCSC Lite is to provide a Windows(R) SCard interface in a very small form factor for communicating to smart cards and readers.
 
   * **[pdns-authoritative: PowerDNS Authoritative Server 5.0.5](pdns-authoritative.md)<a id='pdns-authoritative'></a>**<br>
@@ -704,8 +710,8 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
   * **<u>python-yenc: yEnc 0.4.0 - DEPRECATED</u><a id='python-yenc'></a>**<br>
 
-  * **[python3: Python 3.14.8 - EXPERIMENTAL](python3.md)<a id='python3'></a>**<br>
-    Python is a remarkably powerful dynamic programming language that is used in a wide variety of application domains. CAUTION: Python 3.14 with all modules requires approximately 59 MB (core) + 24 MB (addon packages) = ~83 MB total. Consider using external storage for complete installations. Size: ~59 MB (core), up to ~83 MB (with all addons)
+  * **[python3: Python 3.15.3 - EXPERIMENTAL](python3.md)<a id='python3'></a>**<br>
+    Python is a remarkably powerful dynamic programming language that is used in a wide variety of application domains. CAUTION: Python 3.15 with all modules requires approximately 59 MB (core) + 24 MB (addon packages) = ~83 MB total. Consider using external storage for complete installations. Size: ~59 MB (core), up to ~83 MB (with all addons)
 
   * **[python3-aiodns: aiodns 4.0.0](python3-aiodns.md)<a id='python3-aiodns'></a>**<br>
     Asynchronous DNS resolver for asyncio (uses pycares).
@@ -1079,7 +1085,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[Samba 3.0.37/3.6.25 - DEPRECATED](samba.md)<a id='samba'></a>**<br>
     The binary with smbd and nmbd needs about 1033 kB (uncompressed).
 
-  * **[Screen 4.9.1/5.0.2](screen.md)<a id='screen'></a>**<br>
+  * **[Screen 4.9.1/5.0.3](screen.md)<a id='screen'></a>**<br>
     Screen is a full-screen window manager that multiplexes a physical terminal between several processes, typically interactive shells. Each virtual terminal provides the functions of the DEC VT100 terminal and, in addition, several control functions from the ANSI X3.64 (ISO 6429) and ISO 2022 standards (e.g., insert/delete line and support for multiple character sets). There is a scrollback history buffer for each virtual terminal and a copy-and-paste mechanism that allows the user to move text regions between windows. When screen is called, it creates a single window with a shell in it (or the specified command) and then gets out of your way so that you can use the program as you normally would. Then, at any time, you can create new (full-screen) windows with other programs in them (including more shells), kill the current window, view a list of the active windows, turn output logging on and off, copy text between windows, view the scrollback history, switch between windows, etc. All windows run their programs completely independent of each other. Programs continue to run when their window is currently not visible and even when the whole screen session is detached from the users terminal.
 
   * **[ser2net 3.5.4/4.6.8](ser2net.md)<a id='ser2net'></a>**<br>
@@ -1096,7 +1102,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[shellinabox 2.21](shellinabox.md)<a id='shellinabox'></a>**<br>
     Shell In A Box implements a web server that can export arbitrary command line tools to a web based terminal emulator. This emulator is accessible to any JavaScript and CSS enabled web browser and does not require any additional browser plugins.
 
-  * **[siproxd 0.8.1 - DEPRECATED](siproxd.md)<a id='siproxd'></a>**<br>
+  * **[Siproxd 0.8.4](siproxd.md)<a id='siproxd'></a>**<br>
     Siproxd is a proxy/masquerading daemon for the SIP protocol. See http://siproxd.sourceforge.net for more information.
 
   * **[sispmctl 4.12 - DEPRECATED](sispmctl.md)<a id='sispmctl'></a>**<br>
@@ -1120,7 +1126,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **<u>spawn-fcgi 1.6.3 (binary only) - DEPRECATED</u><a id='spawn-fcgi'></a>**<br>
     Spawns FastCGI processes
 
-  * **[SQLite 3.40.1/3.47.1/3.54.1 (binary only)](sqlite.md)<a id='sqlite'></a>**<br>
+  * **[SQLite 3.40.1/3.47.1/3.55.0 (binary only)](sqlite.md)<a id='sqlite'></a>**<br>
     SQLite is a small C library that implements a self-contained, embeddable, zero-configuration SQL database engine.
 
   * **<u>squashfs3: squashfs-tools 3.4</u><a id='squashfs3'></a>**<br>
@@ -1195,16 +1201,16 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[Tinyproxy 1.11.3](tinyproxy.md)<a id='tinyproxy'></a>**<br>
     Tinyproxy is a lightweight HTTP and HTTPS proxy.
 
-  * **[tmux 3.8 (binary only)](tmux.md)<a id='tmux'></a>**<br>
+  * **[tmux 3.8a (binary only)](tmux.md)<a id='tmux'></a>**<br>
     tmux, a BSD-licensed alternative to GNU screen. Uses ncurses.
 
-  * **[Tor 0.4.8.25/0.4.9.17](tor.md)<a id='tor'></a>**<br>
+  * **[Tor 0.4.8.25/0.4.9.18](tor.md)<a id='tor'></a>**<br>
     The Onion Router Anonymous Internet communication system.
 
   * **[tput (ncurses terminal control)](tput.md)<a id='tput'></a>**<br>
     tput is a command-line utility from the ncurses package that queries the terminfo database to provide terminal-dependent capabilities (e.g. clear screen, set colors, get terminal size). Common uses: tput cols     - number of columns tput lines    - number of lines tput clear    - clear screen tput bold     - enable bold tput sgr0     - reset attributes https://invisible-island.net/ncurses/
 
-  * **[Transmission 3.00/4.1.4 (binary only)](transmission.md)<a id='transmission'></a>**<br>
+  * **[Transmission 3.00/4.1.5 (binary only)](transmission.md)<a id='transmission'></a>**<br>
     If needed, remember to change the base directory as well as the installation directory on the webif.
 
   * **[Tree 1.8.0/2.3.2 (binary only)](tree.md)<a id='tree'></a>**<br>
@@ -1221,10 +1227,10 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **<u>udpxy 1.0.23-9 (binary only) - DEPRECATED</u><a id='udpxy'></a>**<br>
     Small-footprint UNIX/Linux daemon to relay multicast UDP traffic to client's TCP (HTTP) connection.
 
-  * **[uMurmur 0.2.20/0.5.1](umurmur.md)<a id='umurmur'></a>**<br>
+  * **[uMurmur 0.2.20/0.6.0](umurmur.md)<a id='umurmur'></a>**<br>
     umurmur is a minimalistic Mumble server primarily targeted to run on routers using less resources. It targets to fill the needs of a pretty small group of users communicating, which in part originates from the other goal of working well on a small system with a limited CPU and limited amount of disk space. It also aims to minimize writing to the disk since these kinds of systems usually only has a flash memory for disk. umurmur supports a subset of the features of Murmur. https://github.com/umurmur/umurmur
 
-  * **[Unbound 1.26.2](unbound.md)<a id='unbound'></a>**<br>
+  * **[Unbound 1.26.3](unbound.md)<a id='unbound'></a>**<br>
     Unbound is designed as a set of modular components, so that also DNSSEC (secure DNS) validation and stub-resolvers (that do not run as a server, but are linked into an application) are easily possible.
 
   * **[UNFS3 0.9.23 - DEPRECATED](unfs3.md)<a id='unfs3'></a>**<br>
@@ -1259,6 +1265,9 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[vnStat 1.18/2.14 (binary only)](vnstat.md)<a id='vnstat'></a>**<br>
     vnStat is a console-based network traffic monitor. It keeps a log of hourly, daily and monthly network traffic for the selected interface(s). However, it isn't a packet sniffer. The traffic information is analyzed from the proc(5) filesystem. That way vnStat can be used even without root permissions.
 
+  * **<u>Voicemail-XML parser 1.0 (binary only)</u><a id='voicemail-xml'></a>**<br>
+    Parse FRITZ!OS call and answering machine lists for Callmonitor.
+
   * **[Vpnc 0.5.3 - DEPRECATED](vpnc.md)<a id='vpnc'></a>**<br>
     Cisco IPSec VPN Client
 
@@ -1273,7 +1282,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[wavemon 0.9.7 (binary only)](wavemon.md)<a id='wavemon'></a>**<br>
     wavemon is an ncurses-based wireless device monitoring application.
 
-  * **[Wget 1.25.0 (binary only)](wget.md)<a id='wget'></a>**<br>
+  * **[Wget 1.21.2/1.25.0 (binary only)](wget.md)<a id='wget'></a>**<br>
     GNU Wget is a free software package for retrieving files using HTTP, HTTPS and FTP, the most widely-used Internet protocols. It is a non-interactive commandline tool, so it may easily be called from scripts, cron jobs, terminals, etc.
 
   * **[Whois 5.6.6 (binary only)](whois.md)<a id='whois'></a>**<br>
@@ -1317,7 +1326,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[xterm 410](xterm.md)<a id='xterm'></a>**<br>
     X11 terminal emulator. Use with DISPLAY=<remote-host>:0.
 
-  * **[XZ 5.8.4 (binary only)](xz.md)<a id='xz'></a>**<br>
+  * **[XZ 5.8.5 (binary only)](xz.md)<a id='xz'></a>**<br>
     XZ is the successor to the Lempel-Ziv/Markov-chain Algorithm compression format, which provides memory-hungry but powerful compression (often better than bzip2) and fast, easy decompression. This package provides the command line tools for working with XZ compression. They can also handle the older LZMA format, and if invoked via appropriate symlinks will emulate the behavior of the commands in the lzma package.
 
 ### Y
@@ -1431,7 +1440,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[pciutils 3.1.7 (binary only) - DEPRECATED](pciutils.md)<a id='pciutils'></a>**<br>
     The PCI Utilities are a collection of programs for inspecting and manipulating configuration of PCI devices, all based on a common portable library libpci which offers access to the PCI configuration space on a variety of operating systems. lspci displays detailed information about all PCI buses and devices in the system. setpci allows reading from and writing to PCI device configuration registers. For example, you can adjust the latency timers with it.
 
-  * **[strace 4.9/5.0/7.3 (binary only)](strace.md)<a id='strace'></a>**<br>
+  * **[strace 4.9/5.0/7.4 (binary only)](strace.md)<a id='strace'></a>**<br>
     strace - trace system calls and signals strace is a system call tracer, i.e. a debugging tool which prints out a trace of all the system calls made by another process/program.
 
   * **<u>target-tester - DEVELOPER</u><a id='target-tester'></a>**<br>
@@ -1510,7 +1519,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
     Rust gateway between an ESP32-C3 running pvvx ADV_BLE2UART (ble50_scan, USB CDC-ACM) and home automation front-ends. It implements scanner control and serial framing for that firmware (frame layout, INFO/SCAN/WMAC/BMAC/CLRM/PRNT/GPIO/UART/RFSDK command builders, CRC-16/MODBUS) and decodes/encodes the BLE advertisement payloads and the device configuration structures of the ATC_Mi interface codec (ATC1441, ATC1441-enc, Xiaomi MiBeacon-like, BTHome v1/v2 and the encrypted variants, AES-128-CCM with the per-device bind key). New formats are added by editing the codec specification YAML, no rebuild needed. Five front-ends can be enabled in the configuration file: * MySensors  - TCP gateway for Domoticz (recommended: Domoticz understands the protocol natively, so devices, units and commands need no mapping on its side) * MQTT       - complete decoded JSON state via MQTT 3.1.1, QoS 1, retained state and latest-state reconnect replay * Matter     - read-only standard sensor clusters plus a vendor cluster containing complete decoded JSON in byte chunks; proprietary values require a controller that understands it (rs-matter, development attestation credentials) * InfluxDB 3 - decoded measurements as line protocol through the v3 write API, bounded in-memory batches, optional token over HTTPS (plain HTTP tokens only on loopback) * SQLite     - local frame and typed measurement history, atomic batches and WAL for concurrent readers; no separate server. Choose an existing directory on local external storage. Configuration: /mod/etc/conf/ble2uart_gateway.cfg (service) plus one structured YAML store (serial port, devices with MAC and bind key, filters, derived rules, front-ends) that the web interface edits and the daemon validates. Two web interfaces, both behind the standard freetz login: * /cgi-bin/conf/ble2uart_gateway       configuration editor * /cgi-bin/extra/ble2uart_gateway/portal   read-only dashboard with the latest value of every sensor and its charts; the sensors, units and value types are read from the SQLite database, nothing is hard-coded The dashboard is also an installable web app (manifest, icons and a service worker that keeps the last data readable offline). The browser offers the installation only in a secure context, that is over HTTPS or on localhost: over http://fritz.box it can still be added to the home screen, but without the offline cache.
 
   * **[Domoticz 2026.4](domoticz.md)<a id='domoticz'></a>**<br>
-    Domoticz is a lightweight home automation system: it lets you monitor and control lights, switches, sensors, thermostats, media players and many other devices from a web browser. Build characteristics in Freetz: - Boost (Boost.Asio, Boost.Signals2, Boost.Thread) is provided by the boost package, which is cross-built with b2 and also installs the BoostConfig.cmake that CMake 4 requires (FindBoost was removed). - SQLite, OpenSSL, zlib, libcurl, libusb, Lua 5.4 and libmosquitto (the MQTT client library). - The four git submodules of the 2026.4 tag (extern/jsoncpp, extern/minizip, extern/jwtcpp, extern/libwebem) are downloaded and unpacked by the package, because GitHub source archives never contain submodule contents. - Embedded Python plugin support is enabled (links libpython3.14), dzVents/Lua event scripts use the tree's Lua 5.4. - The built-in updater is disabled. OpenZWave (Z-Wave) and Telldus (Tellstick) are compiled in: the OpenZWave device database is installed in /usr/share/domoticz/Config, from which Domoticz loads it at run time. Telldus only provides the client library here, so a Tellstick additionally needs the telldusd daemon. Web interface: http://fritz.box:8080/ (configurable in /mod/etc/default.domoticz/domoticz.cfg)
+    Domoticz is a lightweight home automation system: it lets you monitor and control lights, switches, sensors, thermostats, media players and many other devices from a web browser. Build characteristics in Freetz: - Boost (Boost.Asio, Boost.Signals2, Boost.Thread) is provided by the boost package, which is cross-built with b2 and also installs the BoostConfig.cmake that CMake 4 requires (FindBoost was removed). - SQLite, OpenSSL, zlib, libcurl, libusb, Lua 5.4 and libmosquitto (the MQTT client library). - The four git submodules of the 2026.4 tag (extern/jsoncpp, extern/minizip, extern/jwtcpp, extern/libwebem) are downloaded and unpacked by the package, because GitHub source archives never contain submodule contents. - Embedded Python plugin support is enabled (links libpython3.15), dzVents/Lua event scripts use the tree's Lua 5.4. - The built-in updater is disabled. OpenZWave (Z-Wave) and Telldus (Tellstick) are compiled in: the OpenZWave device database is installed in /usr/share/domoticz/Config, from which Domoticz loads it at run time. Telldus only provides the client library here, so a Tellstick additionally needs the telldusd daemon. Web interface: http://fritz.box:8080/ (configurable in /mod/etc/default.domoticz/domoticz.cfg)
 
   * **[domoticz-ada-p1-meter: Domoticz plugin: ADA P1 meter](domoticz-ada-p1-meter.md)<a id='domoticz-ada-p1-meter'></a>**<br>
     Support for the ADA P1 meter (greenhess.com), a reader that publishes the P1 telegram of a smart meter on the local network: the plugin polls it and creates the energy devices of the installation — imported and exported energy, the per-tariff counters, current power, and the gas/water values when the meter reports them. It is the counterpart of the FREETZ_PACKAGE_DOMOTICZ_HOMEWIZARD_P1 plugin for owners of an ADA reader. Both can coexist: they create independent device sets. The plugin uses only the Domoticz module and the Python standard library, and its labels follow the language of the hardware entry (17 translations). Setup: Setup -> Hardware -> add the ADA P1 meter, enter the IP address of the reader and, where required, the Domoticz address (127.0.0.1) and its HTTP port (8080). Upstream publishes no license file, so the plugin keeps the licensing status upstream gave it; the build fetches a pinned commit of the main branch because there are no release tags.

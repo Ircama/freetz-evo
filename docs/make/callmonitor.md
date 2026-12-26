@@ -166,7 +166,8 @@ can be executed through the listeners.
 ## Format
 
 Since version 1.0 of the Callmonitor, the following format applies to the
-listeners, allowing different reactions to up to eight different events:
+listeners. The following four event types are available for incoming and
+outgoing calls:
 
 -   ***:request**: call arrives (it rings)
 -   ***:cancel**: call was canceled before a connection was established,
@@ -381,6 +382,60 @@ edges and output events below; the event `in:accept` is used only
 internally.
 
 [![[CallMonitor: events]](../../docs/screenshots/36_md.png)](../../docs/screenshots/36.png)
+
+## Answering machine
+
+The build option **Answering machine message events** is disabled by
+default. It requires the Callmonitor daemon, the integrated FRITZ!OS
+answering machine with a local recording directory, `tam_play`, and the
+call list via TR-064. In the Callmonitor settings, select a FRITZ!OS user
+that is allowed to access voice messages and the call list. The feature
+was tested on a FRITZ!Box 7510 with FRITZ!OS 8.51.
+
+After an incoming call that was answered by the answering machine, the
+following events can occur in addition to `in:disconnect`:
+
+-   `in:voicemail` if a recording was matched unambiguously.
+-   `in:voicemail-empty` if a call list entry was matched unambiguously
+    but has no recording after the waiting time has elapsed.
+
+If the retrieval fails or the match is ambiguous, no event is generated.
+If the caller hangs up before the call is answered, `in:cancel` still
+applies.
+
+Callmonitor reads the call list in the background. The evaluation starts
+when the phone rings and reserves the call list entry as soon as it is
+matched unambiguously. The check for a recording continues after the call
+has ended, even if the next call is already coming in.
+
+Both events use the original values of `ID` and `UUID`. The separate ID
+from the TR-064 call list is available in `VOICEMAIL_CALL_LIST_ID`.
+
+```
+in:voicemail ^ ^ voicemailmail -t test@example.com
+in:voicemail-empty ^ ^ voicemailmail -t test@example.com
+```
+
+To send only a notification when a recording exists:
+
+```
+in:voicemail ^ ^ voicemailmail --no-attachment -t test@example.com
+```
+
+By default, `voicemailmail` attaches the recording as WAV. With the
+optional MP3 support, `--mp3` can be used. If the conversion fails, the
+WAV file is attached instead. `--no-attachment` also skips the MP3
+conversion. The recording stays on the box unless `--delete-after-send`
+is set as well. `--delete-after-send` deletes the original recording only
+after the mail was confirmed as sent and the recording was matched
+unambiguously again. The mail for `in:voicemail-empty` has no attachment.
+
+If the build option is enabled, both events are available for incoming
+calls under **Test Call** in the web interface. The simulated call uses
+the name `TestVoicemail`. `in:voicemail` creates a silent WAV file,
+`in:voicemail-empty` uses no audio file. Matching rules may send real test
+mails. Stored recordings are not touched by the test. To verify the
+matching itself, a real call to the answering machine is required.
 
 ## Actions
 

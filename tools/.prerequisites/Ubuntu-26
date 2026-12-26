@@ -52,6 +52,7 @@ perl
 pkg-config
 pv
 python3
+rpcsvc-proto
 rsync
 sharutils
 sqlite3

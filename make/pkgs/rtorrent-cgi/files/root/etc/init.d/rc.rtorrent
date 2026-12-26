@@ -110,7 +110,37 @@ get_rtorrent_rc_path() {
 	fi
 }
 
-# Always recreate .rtorrent.rc from template
+# Convert commands that rTorrent 0.16.32 no longer accepts: a single unknown
+# command in .rtorrent.rc prevents the daemon from starting. The original file
+# is kept as .rtorrent.rc.pre-0.16.32.
+migrate_rtorrent_rc() {
+	local rc_path="$1"
+	local tmp="/tmp/rtorrent.rc.migrate.$$"
+
+	sed -r \
+		-e 's/^([[:space:]]*)network\.port_range\.set([[:space:]]*=)/\1network.listen.port.range.set\2/' \
+		-e 's/^([[:space:]]*)network\.port_random\.set([[:space:]]*=)/\1network.listen.port.random.set\2/' \
+		-e 's/^([[:space:]]*)schedule2([[:space:]]*=)/\1schedule\2/' \
+		-e 's/^([[:space:]]*)schedule_remove2([[:space:]]*=)/\1schedule.remove\2/' \
+		-e 's/^([[:space:]]*)execute2([[:space:]]*=)/\1execute\2/' \
+		-e 's/^([[:space:]]*)network\.max_open_sockets\.set([[:space:]]*=)/\1system.sockets.max_size.set\2/' \
+		-e 's/^([[:space:]]*system\.sockets\.max_size\.set[[:space:]]*=[[:space:]]*)([0-9]{1,2}|[1-4][0-9]{2}|50[0-9]|51[01])[[:space:]]*$/\1512/' \
+		-e 's/^([[:space:]]*log\.add_output[[:space:]]*=[[:space:]]*"?)(critical|error|warn)("?[[:space:]]*,)/\1errors\3/' \
+		-e 's/^([[:space:]]*log\.add_output[[:space:]]*=[[:space:]]*"?)(notice|info|debug)("?[[:space:]]*,)/\1events\3/' \
+		-e 's/^[[:space:]]*log\.add_output[[:space:]]*=[[:space:]]*"?(storage|((peer|socket|storage|thread|torrent)_(critical|error|warn|notice|info))|((peer|socket|thread)_debug))"?[[:space:]]*,/# (removed in rTorrent 0.16.32) &/' \
+		-e 's/^[[:space:]]*(encoding\.add|encoding_list|network\.http\.max_open\.set|network\.max_open_files\.set)[[:space:]]*=/# (removed in rTorrent 0.16.32) &/' \
+		"$rc_path" > "$tmp" 2>/dev/null || { rm -f "$tmp"; return 1; }
+
+	if [ -s "$tmp" ] && ! cmp -s "$tmp" "$rc_path"; then
+		if [ -e "$rc_path.pre-0.16.32" ] || cp -p "$rc_path" "$rc_path.pre-0.16.32" 2>/dev/null; then
+			cat "$tmp" > "$rc_path"
+			echo "$(date): Converted $rc_path to rTorrent 0.16.32 commands" >> /tmp/rc.rtorrent.log
+		fi
+	fi
+	rm -f "$tmp"
+}
+
+# Create .rtorrent.rc from template if missing, otherwise convert old commands
 ensure_rtorrent_rc() {
 	[ -r /etc/options.cfg ] && . /etc/options.cfg
 	local basedir="${RTORRENT_BASEDIR%/}"
@@ -126,6 +156,7 @@ ensure_rtorrent_rc() {
 	
 	# If .rtorrent.rc already exists, ensure correct permissions
 	if [ -f "$rc_path" ]; then
+		migrate_rtorrent_rc "$rc_path"
 		chown $USERNAME:$GROUPNAME "$rc_path" 2>/dev/null
 		chmod a+rw "$rc_path" 2>/dev/null
 		return 0

@@ -22,6 +22,9 @@ $(PKG)_BINARY:=$($(PKG)_DIR)/.libs/libcoap-3-openssl.so.$($(PKG)_LIB_VERSION)
 $(PKG)_STAGING_BINARY:=$(TARGET_TOOLCHAIN_STAGING_DIR)/usr/lib/libcoap-3-openssl.so.$($(PKG)_LIB_VERSION)
 $(PKG)_TARGET_BINARY:=$($(PKG)_TARGET_DIR)/libcoap-3-openssl.so.$($(PKG)_LIB_VERSION)
 
+$(PKG)_DEPENDS_ON += openssl
+$(PKG)_REBUILD_SUBOPTS += FREETZ_OPENSSL_SHORT_VERSION
+
 # The GitHub tag archive ships no generated build system, so the autotools files
 # have to be regenerated before configure can run.
 $(PKG)_CONFIGURE_PRE_CMDS += ./autogen.sh;

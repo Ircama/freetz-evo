@@ -20,9 +20,28 @@ In this tree, the BitTorrent stack is split into three parts:
 
 ## Current packaged versions
 
-- `rtorrent`: `0.16.10`
-- `libtorrent-rakshasa`: `0.16.10`
-- `rutorrent`: `5.3.1`
+- `rtorrent`: `0.16.32`
+- `libtorrent-rakshasa`: `0.16.32`
+- `rutorrent`: `5.3.30`
+
+rTorrent 0.16.32 is written in C++20 and needs a target toolchain with GCC 13 or later.
+
+### Upgrading an existing configuration
+
+rTorrent 0.16.32 removed or renamed several commands, and a single unknown command in `.rtorrent.rc` prevents the daemon from starting. `rc.rtorrent` therefore converts an existing `.rtorrent.rc` at start and keeps the original as `.rtorrent.rc.pre-0.16.32`:
+
+| Old command | Replacement |
+|---|---|
+| `network.port_range.set`, `network.port_random.set` | `network.listen.port.range.set`, `network.listen.port.random.set` |
+| `schedule2`, `schedule_remove2`, `execute2` | `schedule`, `schedule.remove`, `execute` |
+| `network.max_open_sockets.set` | `system.sockets.max_size.set` (total for peers, files, HTTP and RPC; minimum 512) |
+| `network.http.max_open.set`, `network.max_open_files.set`, `encoding.add` | commented out |
+| `log.add_output` with `critical`, `error`, `warn` | `errors` |
+| `log.add_output` with `notice`, `info`, `debug` | `events` |
+
+Only commands at the beginning of a line are converted. Commands nested in other commands, or in files imported by `.rtorrent.rc`, must be updated by hand.
+
+Upstream libtorrent refuses a `pieces.memory.max` below 512 MB. The Freetz package lowers this minimum to 32 MB, so that the values suited to devices with little RAM remain valid.
 
 For ruTorrent-specific packaging details and the preserved Freetz overlays, see [rutorrent.md](rutorrent.md).
 

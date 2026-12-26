@@ -2,7 +2,7 @@ menuconfig FREETZ_PACKAGE_RUTORRENT
 	bool "ruTorrent web interface"
 	default n
 	depends on FREETZ_PACKAGE_RTORRENT_DAEMON
-	depends on FREETZ_PACKAGE_PHP || FREETZ_PACKAGE_PHP5
+	depends on FREETZ_PACKAGE_PHP
 	select FREETZ_PACKAGE_RTORRENT_WITH_XMLRPC
 	select FREETZ_PACKAGE_RTORRENT_CGI
 	select FREETZ_LIB_libz
@@ -18,22 +18,13 @@ menuconfig FREETZ_PACKAGE_RUTORRENT
 	select FREETZ_PACKAGE_PHP_WITH_MBSTRING      if FREETZ_PACKAGE_PHP
 	select FREETZ_PACKAGE_PHP_WITH_CTYPE         if FREETZ_PACKAGE_PHP
 	select FREETZ_PACKAGE_PHP_WITH_ZLIB          if FREETZ_PACKAGE_PHP
-	# PHP5 5.6.40 required extensions
-	select FREETZ_PACKAGE_PHP5_cgi               if FREETZ_PACKAGE_PHP5
-	select FREETZ_PACKAGE_PHP5_WITH_CURL         if FREETZ_PACKAGE_PHP5
-	select FREETZ_PACKAGE_PHP5_WITH_LIBXML       if FREETZ_PACKAGE_PHP5
-	select FREETZ_PACKAGE_PHP5_WITH_SESSION      if FREETZ_PACKAGE_PHP5
-	select FREETZ_PACKAGE_PHP5_WITH_MBSTRING     if FREETZ_PACKAGE_PHP5
-	select FREETZ_PACKAGE_PHP5_WITH_JSON         if FREETZ_PACKAGE_PHP5
-	select FREETZ_PACKAGE_PHP5_WITH_CTYPE        if FREETZ_PACKAGE_PHP5
-	select FREETZ_PACKAGE_PHP5_WITH_ZLIB         if FREETZ_PACKAGE_PHP5
 	help
 		Installs ruTorrent web interface to /usr/mww/rutorrent.
-		Version: 5.2.10
+		Version: 5.3.30
 
-		This option requires either PHP (8.x) or PHP5 (5.6.40) to be enabled.
+		This option requires PHP (8.x); ruTorrent needs PHP 7.4 or later, so PHP5 is not supported.
 		If this option is not available, go to "Packages -> Web interface & server"
-		and select either "PHP" or "PHP5" first.
+		and select "PHP" first.
 
 		PHP extensions actually used by ruTorrent code (from dependency analysis):
 		- curl (HTTP requests), session (authentication), mbstring (multibyte strings)
@@ -113,6 +104,7 @@ if FREETZ_PACKAGE_RUTORRENT
 			 - Enhanced UI with time field, ls-style permissions, user/group columns
 			 - Directory size display
 			 - Archive browsing with raw output display
+			 - Optional logging of the requests to the PHP log (see 'debug' in conf.php of the plugin)
 			
 			This replaces the filemanager plugin from ruTorrent base plugins.
 			If disabled, the original nelu filemanager from base plugins will be used.

@@ -9,7 +9,7 @@
 #  - Boost comes from the tree's boost package (b2 cross build) together with
 #    a BoostConfig.cmake, because CMake 4.x dropped the FindBoost module.
 #  - SQLite is linked from the tree's sqlite package (USE_BUILTIN_SQLITE=NO).
-#  - Python plugin support is enabled and links the target libpython3.14
+#  - Python plugin support is enabled and links the target libpython3.15
 #    (FREETZ_LIB_libpython3); Tellus/OpenZWave support is unavailable.
 #  - The Domoticz updater is disabled (it would download host binaries).
 $(call PKG_INIT_BIN, 2026.4)
@@ -142,7 +142,7 @@ $(PKG)_CONFIGURE_OPTIONS += -DINCLUDE_LINUX_I2C=YES
 $(PKG)_CONFIGURE_OPTIONS += -DINCLUDE_SPI=YES
 $(PKG)_CONFIGURE_OPTIONS += -DUSE_PRECOMPILED_HEADER=YES
 
-# Python3: the host interpreter built by the python3 package (3.14, same
+# Python3: the host interpreter built by the python3 package (3.15, same
 # version as the target library) plus the target staging prefix, so that
 # FindPython3 cannot pick up host headers/libraries.
 $(PKG)_HOST_PYTHON3:=$(if $(HOST_TOOLS_DIR),$(HOST_TOOLS_DIR)/usr/bin/python3,$(TOOLS_DIR)/build/usr/bin/python3)

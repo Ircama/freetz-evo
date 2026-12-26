@@ -1,13 +1,13 @@
 # Version selection based on menuconfig
 ifeq ($(strip $(FREETZ_PACKAGE_PHP_VERSION_8_4)),y)
-$(call PKG_INIT_BIN,8.4.28)
-$(PKG)_HASH:=0c8ec360e5dd8154f270b2fd50cd44ecc824e6ee39c85f911312b80d4daecd72
+$(call PKG_INIT_BIN,8.4.29)
+$(PKG)_HASH:=f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47
 else ifeq ($(strip $(FREETZ_PACKAGE_PHP_VERSION_8_5)),y)
-$(call PKG_INIT_BIN,8.5.13)
-$(PKG)_HASH:=607602acaf0c3061818e9916ec44a058e8b3d43959a83862b9cd3ec7bf5b785f
+$(call PKG_INIT_BIN,8.5.14)
+$(PKG)_HASH:=1aa2b57cb65747377cb76c54c21780b6fb5b1906af431f8e2812e5ab3435e17e
 else
-$(call PKG_INIT_BIN,8.6.0)
-$(PKG)_HASH:=5f84beaa3d763aee1e4feed99bf54ec692c383b322e25626807b589238c3a087
+$(call PKG_INIT_BIN,8.6.1)
+$(PKG)_HASH:=0f10e14e6ba8727db99623ec63f71db63f7057bb64553b6da5b6332673cb95dd
 endif
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.xz
 $(PKG)_SITE:=https://www.php.net/distributions,https://de.php.net/distributions,https://de2.php.net/distributions

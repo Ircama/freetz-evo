@@ -1,6 +1,6 @@
-$(call TOOLS_INIT, 3.14.9)
+$(call TOOLS_INIT, 3.15.3)
 $(PKG)_SOURCE:=Python-$($(PKG)_VERSION).tar.xz
-$(PKG)_HASH:=e02d9ac21cebda6e46435369744a92c65cc7cd8669697694122cf97ffacd1e53
+$(PKG)_HASH:=56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8
 $(PKG)_SITE:=https://www.python.org/ftp/python/$($(PKG)_VERSION)
 ### WEBSITE:=https://www.python.org/
 ### MANPAGE:=https://docs.python.org/3/
@@ -23,7 +23,9 @@ $(PKG)_CONFIGURE_OPTIONS += --host=$(GNU_HOST_NAME)
 $(PKG)_CONFIGURE_OPTIONS += --target=$(GNU_HOST_NAME)
 $(PKG)_CONFIGURE_OPTIONS += --prefix=/usr
 $(PKG)_CONFIGURE_OPTIONS += --disable-test-modules
-$(PKG)_CONFIGURE_OPTIONS += --with-openssl=/dev/null
+# Freetz-EVO: the python3-* packages use pip of python3-host to fetch their build
+# requirements from PyPI, this needs the ssl module (libssl-dev of the build host).
+$(PKG)_CONFIGURE_OPTIONS += $(if $(FREETZ_PACKAGE_PYTHON3),,--with-openssl=/dev/null)
 
 $(PKG)_CFLAGS := $(TOOLS_CFLAGS)
 #
@@ -47,6 +49,9 @@ $($(PKG)_TARGET_BINARY): $($(PKG)_BINARY) | $(HOST_TOOLS_DIR)
 		$(TOOLS_SUBMAKE) -j1 -C $(PYTHON3_HOST_DIR) \
 		DESTDIR="$(HOST_TOOLS_DIR)" \
 		commoninstall bininstall maninstall )
+	# Freetz-EVO: the site-packages directory depends on the python version, so the
+	# host modules have to be installed again (their sources and stamps are kept)
+	$(RM) $(dir $(PYTHON3_HOST_DIR))python3-*/.installed
 
 $(pkg)-precompiled: $($(PKG)_TARGET_BINARY)
 

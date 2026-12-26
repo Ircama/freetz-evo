@@ -7,7 +7,7 @@
 $(call PKG_INIT_BIN, 5a3a462f62f1008bb7f220d98e8e47f84f7ae75a)
 $(PKG)_SOURCE_DOWNLOAD_NAME:=$($(PKG)_VERSION).tar.gz
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.gz
-$(PKG)_HASH:=1b99e142418644f9370f17157da82af7136105d196c3d243750e80c0ed2ea6ba
+$(PKG)_HASH:=1b99e142418644f9370f17157da82af7136105d196c3b243750e80c0ed2ea6ba
 $(PKG)_SITE:=https://github.com/gordonb3/tuyapp/archive
 ### VERSION:=git-5a3a462
 ### WEBSITE:=https://github.com/gordonb3/tuyapp

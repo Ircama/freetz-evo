@@ -1,0 +1,31 @@
+--- a/hardware/plugins/DelayedLink.h
++++ b/hardware/plugins/DelayedLink.h
+@@ -658,6 +658,28 @@
+ 
+ #undef Py_XDECREF
+ #define Py_XDECREF(op) py3__Py_XDECREF(_PyObject_CAST(op))
++
++/* Python 3.15 calls Py_IncRef() from its inline helpers on every limited API
++   version (gh-158401), but the library is loaded at run time and not linked */
++#if PY_VERSION_HEX >= 0x030f0000
++static inline PyObject* py3__Py_NewRef(PyObject* op)
++{
++	Py_INCREF(op);
++	return op;
++}
++
++#undef Py_NewRef
++#define Py_NewRef(op) py3__Py_NewRef(_PyObject_CAST(op))
++
++static inline PyObject* py3__Py_XNewRef(PyObject* op)
++{
++	Py_XINCREF(op);
++	return op;
++}
++
++#undef Py_XNewRef
++#define Py_XNewRef(op) py3__Py_XNewRef(_PyObject_CAST(op))
++#endif
+ #endif
+ #pragma pop_macro("_DEBUG")
+ } // namespace Plugins

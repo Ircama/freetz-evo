@@ -19,6 +19,18 @@ Note: Depending on your selected configuration, only a subset of options is show
 
 Use an additional package such as [Stunnel](stunnel.md) to access the Freetz web interface over HTTPS. The default Stunnel configuration listens on port 4433 and uses the FRITZ!OS certificate.
 
+For the session handling of the form-based login, keep the Stunnel menuconfig option `always send X-Forwarded-For header` enabled (default). Otherwise the session handling sees the IP address of the Stunnel proxy (127.0.0.1) instead of the client address.
+
+#### Enforcing HTTPS
+
+With the form-based login, signing in can be restricted to HTTPS. If the HTTPS proxy is no longer reachable, allow HTTP access again from a Telnet/SSH shell:
+
+```sh
+modconf set mod MOD_HTTPD_SECURE=no
+modsave
+/mod/etc/init.d/rc.webcfg restart
+```
+
 #### Resetting the Password
 
 From an authenticated device shell, reset the WebCFG password to `freetz`, then sign in and set a new password immediately.
@@ -41,6 +53,32 @@ printf '%s' freetz | md5sum | sed 's/ .*//' > /tmp/flash/mod/webmd5
 ```
 
 Run `modsave flash` to persist the reset across a reboot.
+
+#### Changing the Login Method
+
+If the web interface is not accessible, the login method can be changed permanently from a Telnet/SSH shell.
+
+To switch from the form-based login to HTTP Basic authentication:
+
+```sh
+modconf set mod MOD_HTTPD_NEWLOGIN=no
+modsave
+/mod/etc/init.d/rc.webcfg restart
+```
+
+To switch from HTTP Basic authentication to the form-based login:
+
+```sh
+modconf set mod MOD_HTTPD_NEWLOGIN=yes
+modsave
+/mod/etc/init.d/rc.webcfg restart
+```
+
+#### Binding the Session to the Login IP
+
+If a client uses IPv6 with privacy extensions, its address can change and cause unwanted logouts. To avoid this, disable either this option or the privacy extensions.
+
+If an (HTTPS) proxy is used, enter its address as "IP of trusted proxy", so that the `X-Forwarded-For` header sent by this proxy is evaluated.
 
 ### Swap
 
@@ -90,9 +128,7 @@ Swap is especially useful when running memory-heavy packages such as:
 
 The `get_ip` script determines the public IP address. It is used by multiple Freetz components and packages.
 
-You can tune the default `get_ip` behavior to your environment. For example, when a FRITZ!Box is used as an IP client or via UMTS, the box often has no direct public IP (NAT). In that case, `--extquery` is typically the relevant method.
-
-The default `--all` still works because it tries multiple methods until one succeeds. If you want faster lookups in this scenario, you can switch from `--all` to `--extquery`.
+You can tune the default `get_ip` behavior to your environment. The default `--all` covers all cases because it tries multiple methods until the external IP address has been determined.
 
 ### Configuration files
 

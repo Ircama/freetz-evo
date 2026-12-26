@@ -40,5 +40,26 @@
     "timestamp": "2026-02-16T14:18:01Z",
     "service": "deepl",
     "github_user": "Ircama"
+  },
+  "deepl:Private Ed25519 key": {
+    "original": "Private Ed25519 key",
+    "translation": "Chiave privata Ed25519",
+    "timestamp": "2026-12-26T17:25:13Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:Private ML-DSA-44/Ed25519 key": {
+    "original": "Private ML-DSA-44/Ed25519 key",
+    "translation": "Chiave privata ML-DSA-44/Ed25519",
+    "timestamp": "2026-12-26T17:25:13Z",
+    "service": "deepl",
+    "github_user": "Ircama"
+  },
+  "deepl:The following box allows you to specify the authorized_keys for users. The keys are supplied by providing the username followed by the content of public SSH key file (.ssh/id_*.pub). Per user, you can supply zero, one or more keys.<br>Please note that only for the root user, the keys are automatically saved on persistent storage. For all other users, the home directory should be on a persistent storage device (such as a USB hard disk).<br>If a user is deleted from the list below, then his authorized_key file will also be deleted.": {
+    "original": "The following box allows you to specify the authorized_keys for users. The keys are supplied by providing the username followed by the content of public SSH key file (.ssh/id_*.pub). Per user, you can supply zero, one or more keys.<br>Please note that only for the root user, the keys are automatically saved on persistent storage. For all other users, the home directory should be on a persistent storage device (such as a USB hard disk).<br>If a user is deleted from the list below, then his authorized_key file will also be deleted.",
+    "translation": "La casella seguente consente di specificare le chiavi authorized_keys per gli utenti. Le chiavi vengono fornite indicando il nome utente seguito dal contenuto del file della chiave SSH pubblica (.ssh/id_*.pub). Per ogni utente è possibile fornire zero, una o più chiavi.<br>Si noti che solo per l’utente root le chiavi vengono salvate automaticamente su un supporto di archiviazione persistente. Per tutti gli altri utenti, la directory home dovrebbe trovarsi su un dispositivo di archiviazione persistente (come un disco rigido USB).<br>Se un utente viene eliminato dall’elenco sottostante, verrà eliminato anche il suo file authorized_keys.",
+    "timestamp": "2026-12-26T17:25:13Z",
+    "service": "deepl",
+    "github_user": "Ircama"
   }
 }

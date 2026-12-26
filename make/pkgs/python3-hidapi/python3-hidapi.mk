@@ -15,7 +15,7 @@ $(PKG)_HASH:=ecbc265cbe8b7b88755f421e0ba25f084091ec550c2b90ff9e8ddd4fcd540311
 # Built with Build/PyMod3/PKG (like ciso8601) instead of Build/PyMod3/Pip:
 # the Pip variant passes the target python include via setuptools
 # --config-settings, which is NOT honoured here, so the MIPS cross-compiler
-# falls back to the HOST python headers (tools/build/usr/include/python3.14)
+# falls back to the HOST python headers (tools/build/usr/include/python3.15)
 # and fails with "LONG_BIT definition appears wrong for platform". PKG passes
 # --include-dirs=<PYTHON3_STAGING_INC_DIR> on the build_ext command line,
 # which always shadows the host include.

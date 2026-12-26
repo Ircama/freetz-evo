@@ -20,7 +20,7 @@ You can install the required packages (prerequisites) in the following ways:
   - AArch64/ARM64 (host cross-compilation bitness issues)
   - Gentoo
   - NixOS
-  - Ubuntu 25.10+26.04 (uutils-coreutils clone)
+  - Ubuntu ab 25.10 (uutils-coreutils clone)
   - WSL/WSL2
 
 ### All other distributions
@@ -172,7 +172,7 @@ Workaround: remove uutils-coreutils and install GNU coreutils with
 sudo apt-get remove --allow-remove-essential coreutils-from-uutils
 ```
 
-  - Ubuntu 26 64-bit:
+  - Ubuntu 26/27 64-bit:
 ```
 sudo apt-get -y install %%Ubuntu-26%%
 ```

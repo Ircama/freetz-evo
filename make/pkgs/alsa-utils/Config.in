@@ -16,6 +16,8 @@ config FREETZ_PACKAGE_ALSA_UTILS_WITH_ALSAMIXER
 	bool "Build alsamixer (ncurses UI)"
 	select FREETZ_LIB_libncurses
 	select FREETZ_LIB_libform
+	select FREETZ_LIB_libmenu
+	select FREETZ_LIB_libpanel
 	default n
 	help
 		Enable the ncurses-based alsamixer binary.

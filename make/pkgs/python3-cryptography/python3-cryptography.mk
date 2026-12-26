@@ -63,7 +63,7 @@ $(PYTHON3_CRYPTOGRAPHY_TARGET_BINARY): $(PYTHON3_CRYPTOGRAPHY_DIR)/.configured
 		> "$$CARGO_HOME/config.toml"; \
 	RUST_TARGET_PATH="$(FREETZ_BASE_DIR)/toolchain/rust/targets" cargo$(if $(filter y,$(RUST_TARGET_NEEDS_CUSTOM_TARGET)), +nightly) fetch --target "$(PYTHON3_CRYPTOGRAPHY_RUST_TARGET_DIR)"; \
 	mkdir -p "$$CARGO_HOME/pyo3-config"; \
-	printf 'implementation=CPython\nversion=3.14\nshared=true\nabi3=true\nlib_name=python3.14\nld_version=3.14\npointer_width=$(if $(filter aarch64%,$(PYTHON3_CRYPTOGRAPHY_RUST_TARGET_DIR)),64,32)\nsuppress_build_script_link_lines=false\n' \
+	printf 'implementation=CPython\nversion=$(PYTHON3_MAJOR_VERSION)\nshared=true\nabi3=true\nlib_name=python$(PYTHON3_MAJOR_VERSION)\nld_version=$(PYTHON3_MAJOR_VERSION)\npointer_width=$(if $(filter aarch64%,$(PYTHON3_CRYPTOGRAPHY_RUST_TARGET_DIR)),64,32)\nsuppress_build_script_link_lines=false\n' \
 		> "$$CARGO_HOME/pyo3-config/config.ini"; \
 	if ! grep -q 'PYO3_CROSS_INCLUDE_DIR' src/rust/cryptography-cffi/build.rs; then \
 		python3 -c "content = open('src/rust/cryptography-cffi/build.rs').read(); old = '    for python_include in env::split_paths(&python_includes) {'; new = '    // freetz-ng cross-compile: add PYO3_CROSS_INCLUDE_DIR first\n    if let Some(cross_include) = std::env::var_os(\"PYO3_CROSS_INCLUDE_DIR\") {\n        if !cross_include.is_empty() {\n            build.include(cross_include);\n        }\n    }\n\n    for python_include in env::split_paths(&python_includes) {'; assert old in content, 'Pattern not found'; content = content.replace(old, new, 1); open('src/rust/cryptography-cffi/build.rs', 'w').write(content)"; \
