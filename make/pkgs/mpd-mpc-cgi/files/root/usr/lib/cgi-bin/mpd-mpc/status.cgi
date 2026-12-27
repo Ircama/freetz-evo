@@ -1634,8 +1634,11 @@ document.addEventListener('submit', function(event) {
 	var form = event.target;
 	if (!form.matches('form') || form.method !== 'get') return;
 	var params = new URLSearchParams(new FormData(form));
+	var button = event.submitter;
+	if (button && button.name) params.set(button.name, button.value);
 	var action = params.get('action');
-	var url = new URL(form.action, window.location.href);
+	// form.action would return the input or button named "action", not the URL
+	var url = new URL(form.getAttribute('action'), window.location.href);
 	if (url.origin !== window.location.origin || url.pathname !== window.location.pathname ||
 	    !action || action === 'player_current' || action === 'player_status') return;
 	event.preventDefault();
