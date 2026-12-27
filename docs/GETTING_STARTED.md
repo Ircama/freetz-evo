@@ -297,6 +297,8 @@ tools/prerequisites install -y  # may take a few minutes
 
 The script detects your distribution and installs all required packages automatically.
 
+> **Note:** These are the system packages needed to *build* the firmware. The tools needed to *flash* it via the FTP bootloader (such as `dos2unix` and `ftp`) are not part of this list and are not built by a plain `make`: Freetz-EVO compiles them on demand when you run `make push_firmware` (see [Chapter 10](#10-flashing-the-firmware)), or in advance with `make tools-push_firmware`.
+
 ---
 
 ## 7. Setting Up Storage for Freetz-EVO
@@ -332,7 +334,7 @@ The build will take some time. When it finishes, the `images/` directory will co
 Connect the build machine to the device via direct Ethernet link, then flash the image using the FTP bootloader:
 
 ```bash
-tools/push_firmware
+make push_firmware
 ```
 
 ### Step 3 — Prepare the external USB drive
@@ -458,14 +460,20 @@ The sections below describe all available methods, including first-time installa
 For first-time installation when no Freetz is yet running:
 
 ```bash
-tools/push_firmware
+make push_firmware
 ```
 
-To print the usage:
+This builds the required flashing tools if they are missing, then flashes the latest built image.
+
+To use additional options, or to flash a specific image, build the tools once and call the script directly:
 
 ```bash
-tools/push_firmware -h   # prints usage
+make tools-push_firmware           # builds the required tools (needed once)
+tools/push_firmware -h             # prints usage
+tools/push_firmware <image> [options]
 ```
+
+> If the script reports `Tool 'dos2unix' missing` (or a similar message), run `make tools-push_firmware`.
 
 > **Note:** The FTP bootloader method only installs the core `*.image` file. After the device reboots with Freetz, upload the `*.external` file (if any) via `tools/ssh_firmware_update.py` or the web interface.
 

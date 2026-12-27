@@ -6,7 +6,8 @@
   Open `menuconfig` and press `/` to search.
 - Flash an AVM or modified image via the bootloader:<br>
   Run `tools/push_firmware`; use `tools/push_firmware -h` for help.
-  After a successful build, `make push_firmware` also works.
+  After a successful build, `make push_firmware` also works and builds the
+  required tools if they are missing (or run `make tools-push_firmware` once).
 - Flash from a Raspberry Pi:<br>
   Copy the created image to the Raspberry Pi. Download the current
   `push_firmware` script:

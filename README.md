@@ -83,7 +83,7 @@ cd freetz-evo
 tools/prerequisites install -y
 make menuconfig
 make
-tools/push_firmware
+make push_firmware
 tools/ssh_firmware_update.py --host <IP address> --password <password> --batch
 ```
 

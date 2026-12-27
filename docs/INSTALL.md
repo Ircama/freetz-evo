@@ -79,7 +79,8 @@ Short version: use `tools/push_firmware` unless you explicitly need something el
 
 ### push_firmware
   * Show all options: `tools/push_firmware --help`
-  * You can also call it via `make push_firmware` (no extra parameters)
+  * You can also call it via `make push_firmware` (no extra parameters), which first builds the required tools if they are missing
+  * Before calling `tools/push_firmware` directly for the first time, run `make tools-push_firmware`
   * Without parameters, it uses the latest built image
   * If you do not know why you need a parameter, do not use it; auto-detection should normally work
 

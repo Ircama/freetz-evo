@@ -596,7 +596,7 @@ push_firmware push-firmware pf: tools-push_firmware
 	@if [ ! -e "images/latest.image" ]; then \
 		echo "Please run 'make' first to build an image."; exit 1; \
 	else \
-		$(TOOLS_DIR)/push_firmware; exit $?; \
+		$(TOOLS_DIR)/push_firmware; exit $$?; \
 	fi
 
 recover:

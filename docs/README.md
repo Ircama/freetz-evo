@@ -28,7 +28,7 @@ Compared with Freetz-NG, this tree adds **over 140 package makefiles** and **ove
     <span><span class="evo-terminal-card__prompt">&gt;&nbsp;</span>tools/prerequisites install -y</span>
     <span><span class="evo-terminal-card__prompt">&gt;&nbsp;</span>make menuconfig</span>
     <span><span class="evo-terminal-card__prompt">&gt;&nbsp;</span>make</span>
-    <span><span class="evo-terminal-card__prompt">&gt;&nbsp;</span>tools/push_firmware</span>
+    <span><span class="evo-terminal-card__prompt">&gt;&nbsp;</span>make push_firmware</span>
     <span><span class="evo-terminal-card__prompt">&gt;&nbsp;</span>tools/ssh_firmware_update.py --host &lt;myIP&gt; --password &lt;myPassword&gt; --batch</span>
     </span>
   </div>
